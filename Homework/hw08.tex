@@ -1,0 +1,225 @@
+\documentclass[12pt, xcolor=dvipsnames,svgnames,x11names]{article}
+
+% ============================================================
+% Homework identity
+% ============================================================
+\newcommand{\hw}{Homework 8}
+\newcommand{\hwtopic}{Z Transform and Discrete-Time Fourier Transform}
+\newcommand{\duedate}{Ungraded}
+\newcommand{\totalpoints}{--}
+\newcommand{\hwturnin}{hw08}
+
+\input{common}
+
+\usepackage{design}
+
+\pagestyle{fancy}
+
+\lhead{\footnotesize{\coursenumber, \courseterm}}
+\chead{}
+\rhead{\footnotesize{\emph{\hw}}}
+\lfoot{\footnotesize{\instructorname}}
+\cfoot{\footnotesize{\thepage}}
+\rfoot{\footnotesize{\textit{Last Revised:~\today}}\\ \footnotesize{The University of Alabama in Huntsville}}
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\newcommand{\showanswers}{no}
+
+\begin{document}
+
+
+\date{Due: \duedate}
+
+\maketitle
+
+\setlength{\unitlength}{1in}
+You are allowed to use a generative model-based AI tool for your assignment. However, you must submit an accompanying reflection report detailing how you used the AI tool, the specific query you made, and how it improved your understanding of the subject. You are also required to submit screenshots of your conversation with any large language model (LLM) or equivalent conversational AI, clearly showing the prompts and your login avatar. Some conversational AIs provide a way to share a conversation link, and such a link is desirable for authenticity. Failure to do so may result in actions taken in compliance with the plagiarism policy.
+
+Additionally, you must include your thoughts on how you would approach the assignment if such a tool were not available. Failure to provide a reflection report for every assignment where an AI tool is used may result in a penalty, and subsequent actions will be taken in line with the plagiarism policy.
+
+\subsection*{Submission instruction:}
+Upload a .pdf on Canvas with the format  \texttt{CPE381-LastFirst-HW-XX}. For example, if your name is Sam Wells, your file name should be \texttt{CPE381-WellsSam-HW-XX.pdf}.  If there is a programming assignment, then you should include your source code along with your PDF files in a zip file \texttt{CPE381-LastFirst-HW-XX.zip}. 
+Your submission must contain your name and UAH Charger ID or your UAH email address.  Please number your pages as well.
+\vskip 1em
+\hrule
+\vskip 1em
+
+
+\section{Z-transform (10 points)}
+Find the z-transform of \textbf{(5 points each)}
+
+\begin{enumerate}
+    \item $x[n] = -a^n u [-n - 1]$
+    \item $x[n] = a^{-n} u [- n- 1]$
+    where $a$ is a constant, $u$ represents discrete unit-step function. 
+\end{enumerate}
+
+
+\section{ROC for Discrete-time System (10 points)}
+Find Z-transform $X(z)$ and sketch a pole-zero plot with ROC for each of the following sequences {\textbf{(5 points each)}}:
+\begin{enumerate}
+    \item $x[n] = (\tfrac{1}{3})^n u[n] + (\tfrac{1}{2})^n u[-n-1]$
+    \item $x[n] = (\tfrac{1}{2})^n u[n] + (\tfrac{1}{3})^n u[-n-1]$
+\end{enumerate}
+
+
+\section{Inverse Z-transform (5 points)}
+
+Find the inverse z-transform of $X(z) = \cfrac{2}{2z^2 - 3z + 1}$, $|z| > 1$.
+
+\section{Difference Equation (10 points)}
+
+\begin{enumerate}
+    \item For the following difference equation, and associated input and initial conditions, determine the output $y[n]$:
+
+\begin{multiequation}
+    y[n] - \cfrac{1}{2}y[n-1] = x[n]
+\end{multiequation}
+with $x[n] = \bigg(\cfrac{1}{3}\bigg)^n$
+
+and initial condition $y[-1] = 1$.
+\end{enumerate}
+
+
+\section{Fourier Coefficients of a Discrete-Time Signal (15 points)}
+
+Consider a sequence $x[n] = \sum_{-\infty}^\infty \delta[n- 4k]$.
+
+\begin{enumerate}
+    \item Sketch $x[n]$. You only need to sketch a portion of $x[n]$. \textbf{(5 points)}
+    \item Find the Fourier coefficient of $X_k$ of $x[n]$. \textbf{(5 points)}
+    \item From the Fourier coefficients found in the previous section plot $|X_k|$ against $k$ using MATLAB. \textbf{(5 points)}.
+\end{enumerate}
+
+
+
+\section{DTFT (10 points)}
+
+\begin{enumerate}
+    \item Find the discrete-time Fourier transform of $x[n] = -a^n u[-n-1]$ where $a$ is a real number. \textbf{Hint:} Start with finding z-transform first. \textbf{(5 points)}
+    \item Find the discrete-time Fourier transform of the rectangular pulse sequence
+    $$
+    x[n] = u[n] - u[n-N]
+    $$.
+    \textbf{(5 points)}
+\end{enumerate}
+
+
+
+\section{Causal LTI Discrete-time System (10 points)}
+A causal discrete-time LTI system is described by 
+$$
+y[n] - \cfrac{3}{4}y[n-1] + \cfrac{1}{8}y[n-2] = x[n]
+$$
+where $x[n]$ and $y[n]$ are the input and the output of the system, respectively.
+
+\begin{enumerate}
+    \item Determine the frequency response $H(\omega)$ of the system. \textbf{Hint: Find the discrete transfer function of the system first.} \textbf{(5 points)}
+
+\item Find the impulse response $h[n]$ of the system. \textbf{(5 points)}
+\end{enumerate}
+
+
+\section{A Little More on DTFT (20 points)}
+
+From DTFT and Inverse DTFT of $x[n] = 0.5^{|n|}$, 
+\begin{enumerate}
+    \item Determine the sum 
+
+$$
+\sum_{-\infty}^\infty 0.5^{|n|}
+$$.
+\textbf{(5 points)}
+\item Find the integral 
+
+$$
+\int_{-\pi}^\pi X(e^{j\omega}) d\omega
+$$
+\textbf{Hint:} Think about the formula for calculating the inverse DTFT.
+\textbf{(10 points)}
+\item Find the phase of $X(e^{j\omega})$. 
+
+\textbf{Hint: } A phase of a complex number $a+ j b$ is $\tan^{-1}\bigg(\cfrac{b}{a}\bigg)$. 
+\textbf{(5 points)}
+\end{enumerate}
+
+
+% BOOK EXAMPLE 11.27
+\section{Decimation-in-Time FFT (10 points)}
+Consider the decimation-in-time FFT algorithm for $N=4$. Give the equation to compute the four DFT values $X[k]$, $k = 0, 1, \cdots, 3, $ in the matrix form using original input signals $x[n]$ and twiddle factor $W$.
+
+
+\section{From Transfer Function to Discret-time Domain(20 points)}
+Consider  a transfer function 
+
+\begin{multiequation}
+    H(z) = \cfrac{z - 5}{z + 3}
+    \label{eq:ztransform}
+\end{multiequation}
+
+\begin{enumerate}
+    \item Write $H(z)$ in the inverse power of $z$, i.e., $z^{-1}$. \textbf{(5 points)}
+    \item Assume all initial conditions as zero, the system is causal, the input sequence is $x[n]$, and the output sequence is $y[n]$. 
+    
+    Use the time-shifting property of z-transform and write down the difference-equation corresponding to the transfer function given in Equation~\eqref{eq:ztransform}. \textbf{(15 points)}
+
+\end{enumerate}
+
+
+\section{Implementing Discrete-Filter in MATLAB from Scratch (80 Points)}
+
+A generalized transfer function of a discrete-time filter is given by 
+
+\begin{multiequation}
+    H(z) = \cfrac{\sum_{i = 0}^N b_i z^{-i}}{\sum_{j = 0}^M a_j z^{-j}}
+    \label{eq:generalizedtranserfunc}
+\end{multiequation}
+
+where the numerator is polynomial of order $N$ in the power of $z^{-1}$ and the denominator is polynomial order $M$ in the power of $z^{-1}$.
+
+Here, coefficients are normalized, i.e. $a_0 = 1$. If $a_0 \neq 1$, then we divide all the coefficients $a_j$ and $b_i$ by $a_0$. $a_j$ and $b_i$ are called filter coefficients. We can further write them as vector $a = [a_0, a_1, \cdots, a_M]$ where of course $a_0 = 1$, and $b = [b_0, b_1,\cdots, b_N]$.
+
+\begin{enumerate}
+    \item   Assume all initial conditions as zero, the system is causal, the input sequence is $x[n]$, and the output sequence is $y[n]$. 
+    
+    Use the time-shifting property of z-transform and write down the difference-equation corresponding to the generalized transfer function given in Equation~\eqref{eq:generalizedtranserfunc}. 
+    Rearrange the difference equation so that the left-hand side of the equation will be $y[n]$ and the rest of the terms will be on the right-hand side.
+    \textbf{(15 points)}
+
+    \item Write a \textbf{\textit{function}} \texttt{\color{violet}\textbf{cpedigitalfilter}} called in MATLAB that uses simple for loop to calculate $y[n]$ given the coefficients of the transfer function $H(z)$ and the input $x[n]$. The function should take three arguments
+    \begin{enumerate}
+        \item The input vector $x[n]$
+        \item Filter coefficient $b$ from the numerator polynomial of the transfer function $H(z)$
+        \item Filter coefficient $a$ from the numerator polynomial of the transfer function $H(z)$
+    \end{enumerate}
+\textbf{(20 points)}
+
+
+An additional \textbf{5 points} for checking if $a[0] = 1$, and if not, you must normalize the coefficients by dividing all the coefficients with $a[0]$.
+
+\item Use the filter coefficient you obtained in Homework 5, Question 3, Part 6 from the \texttt{\color{violet}\textbf{butter}} function to filter out the same noisy sine wave you filtered in Homework 5, Q3. As a part of this problem, you must use \texttt{\color{violet}\textbf{cpedigitalfilter}} to filter the noisy sine wave, and not the \texttt{\color{violet}\textbf{filter}} function available in the MATLAB library. Report the value of the mean-squared error as a difference between the original clean sine wave and the filtered sine wave. \textbf{(20 points)}
+
+\item Consider the filter coefficients as \texttt{b = [0.0004166 0.0016664 0.0024996 0.0016664 0.0004166]} and \texttt{a = [1 -3.1806 3.8612 -2.1122 0.43827]}. Use these filter coefficients to filter the noisy sine wave using the function \textbf{cpedigitalfilter}. Report the value of the mean-squared error as a difference between the original clean sine wave and the filtered sine wave. \textbf{(20 points)}
+
+
+\end{enumerate}
+
+
+\begin{center}
+   \S - \S - \S
+\end{center}
+
+\end{document}
