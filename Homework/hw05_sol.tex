@@ -1,0 +1,1134 @@
+\documentclass[12pt, xcolor=dvipsnames,svgnames,x11names]{article}
+
+% ============================================================
+% Homework identity
+% ============================================================
+\newcommand{\hw}{Homework 5}
+\newcommand{\hwtopic}{Fourier Transform}
+\newcommand{\duedate}{October 26, 2026, 11:59 PM}
+\newcommand{\totalpoints}{155}
+\newcommand{\hwturnin}{hw05}
+
+\input{common}
+
+\usepackage{design}
+
+\pagestyle{fancy}
+
+\lhead{\footnotesize{\coursenumber, \courseterm}}
+\chead{}
+\rhead{\footnotesize{\emph{\hw}}}
+\lfoot{\footnotesize{\instructorname}}
+\cfoot{\footnotesize{\thepage}}
+\rfoot{\footnotesize{\textit{Last Revised:~\today}}\\ \footnotesize{The University of Alabama in Huntsville}}
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\newtcolorbox{answerbox}{
+  enhanced,
+  breakable,
+  sharp corners=northwest,
+  sharp corners=southeast,
+  colback=white,
+  colframe=red!75!black,
+  halign=left, 
+  boxrule=2pt, 
+  left=1em, 
+  right=1em, 
+  top=0.5em, 
+  bottom=0.5em, 
+  drop shadow=coolGray,
+  title=Answer
+}
+
+
+\newcommand{\showanswers}{no}
+
+\begin{document}
+
+
+\date{Due: \duedate}
+
+\maketitle
+
+\setlength{\unitlength}{1in}
+You are allowed to use a generative model-based AI tool for your assignment. However, you must submit an accompanying reflection report detailing how you used the AI tool, the specific query you made, and how it improved your understanding of the subject. You are also required to submit screenshots of your conversation with any large language model (LLM) or equivalent conversational AI, clearly showing the prompts and your login avatar. Some conversational AIs provide a way to share a conversation link, and such a link is desirable for authenticity. Failure to do so may result in actions taken in compliance with the plagiarism policy.
+
+Additionally, you must include your thoughts on how you would approach the assignment if such a tool were not available. Failure to provide a reflection report for every assignment where an AI tool is used may result in a penalty, and subsequent actions will be taken in line with the plagiarism policy.
+
+\subsection*{Submission instruction:}
+Upload a .pdf on Canvas with the format  \texttt{CPE381-LastFirst-HW-XX}. For example, if your name is Sam Wells, your file name should be \texttt{CPE381-WellsSam-HW-XX.pdf}.  If there is a programming assignment, then you should include your source code along with your PDF files in a zip file \texttt{CPE381-LastFirst-HW-XX.zip}. 
+Your submission must contain your name and UAH Charger ID or your UAH email address.  Please number your pages as well.
+\vskip 1em
+\hrule
+\vskip 1em
+
+
+{{\LARGE \textbf{Theory}}}
+
+
+\section{Duality (10 points)}
+Use the duality property to find the Fourier transform of the sinc signal:
+
+$$
+x(t) = 20\cfrac{\sin(0.5 t)}{0.5t}  = 20\textrm{sinc}(0.5 t), \quad -\infty < t < \infty.
+$$
+
+\begin{answerbox}
+Its Fourier transform is calculated to be 
+
+    \begin{multiequation}
+        P(\Omega) & = 20\int_{0.5}^0.5 e^{-j\Omega t} dt\\
+        & = 20 \cfrac{e^{-j\Omega t}}{-j\Omega t } \bigg|_{-0.5}^{0.5}\\
+        & = 20 \cfrac{e^{-j\Omega t} - e^{j\Omega t}}{-j \Omega 0.5}\\
+        & = 20 \cfrac{e^{j\Omega t} - e^{-j\Omega t}}{j \Omega 0.5}\\
+        P(\Omega) & = \cfrac{20 \sin(0.5\Omega)}{0.5\Omega}
+    \end{multiequation}
+    Then, by duality, 
+
+    \begin{multiequation}
+        x(t) & = P(t) = \cfrac{20\sin(0.5 t)}{0.5t}\\
+        \Rightarrow X(\Omega) & = 2\pi p(-\Omega) = 2\pi p(\Omega) = 2\pi \times p = 40\pi [u ( \Omega + 0.5) - u(\Omega - 0.5)]
+    \end{multiequation}
+    Because $p(~) $ is an even function.
+
+    Note that this signal is bandlimited, as we can see from its Fourier transform that its $\Omega_{max}$ is $0.5$ rad/unit.
+
+\vspace{1cm}
+     \includegraphics[width=0.75\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_Exam2_Q5.pdf}
+
+\end{answerbox}
+
+%\section{Fourier Series of Staircase Function (20 Points)}
+%
+%Consider a signal $x(t)$ whose one period $x_1(t)$ is given by the piecewise function:
+%
+%\begin{multiequation}
+%x_1(t) = \begin{cases}
+%4, \quad 0 \leq t \leq 1\\
+%3, \quad 1 \leq t \leq 2\\
+%2, \quad 2 \leq t \leq 3\\
+%1, \quad 3 \leq t \leq 4\\
+%\end{cases}
+%\end{multiequation}
+%
+%\begin{enumerate}
+%
+%\item Sketch the periodic signal $x(t)$. \hfill \textbf{(3 Points)}
+%
+%\item What is its fundamental period $T_0$? \hfill \textbf{(2 Points)}
+%
+%\item Determine the complex exponential Fourier series coefficient $X_k$ of $x(t)$. Separately consider the case of $X_0$. \hfill \textbf{(15 Points)}.
+%
+%\item \textbf{BONUS:} Simplify $X_k$ to the maximum extent. \hfill \textbf{(5 Points)}
+%\end{enumerate}
+
+
+
+\section{Fourier Transform from The Graph (20 Points)}
+
+\label{sec:doubletriangle2}
+
+\begin{enumerate}
+
+\item Compute the Fourier transform $X(\Omega)$ of the signal $x(t)$ from its integral formula. \hfill \textbf{(10 Points)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/Ch04_MiniStaircase_Signal.pdf}
+\caption{$x(t)$}
+\label{fig:Ch04_MiniStaircase_Signal}
+\end{figure}
+
+\textbf{BONUS:} Write the closed form expression for $x(t)$. \hfill \textbf{(5 Points)}
+
+\item 
+\label{sec:doubletriangle2_2}
+Compute the Fourier transform $F(\Omega)$ of the signal $f(t)$ from its integral formula. \hfill \textbf{(10 Points)}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/Ch04_DoubleTriangle_Signal.pdf}
+\caption{$x(t)$}
+\label{fig:Ch04_DoubleTriangle_Signal}
+\end{figure}
+
+\textbf{BONUS:} Write the closed form expression for $x(t)$. \hfill \textbf{(5 Points)}
+
+\end{enumerate}
+
+\begin{answerbox}
+
+\begin{enumerate}
+\item 
+
+\begin{align*}
+X(\Omega) & = \int_{-infty}^\infty x(t) e^{-j\Omega t} dt\\
+& = \int_0^1 4 e^{-j\Omega t} dt + \int_1^2 2 e^{-j\Omega t} dt\\
+& = 4 \frac{e^{-j\Omega t}}{-j\Omega} \bigg|_{0}^1 + 2 \frac{e^{-j\Omega t}}{-j\Omega} \bigg|_{1}^2\\ 
+& = \frac{4}{-j\Omega} [ e^{-j\Omega } - 1] + \frac{2}{-j\Omega}[e^{-j 2\Omega} - e^{-j\Omega}]
+\end{align*}
+
+Closed form expression: $$ x(t) = 4u(t) - 4u(t-1) +
+    2u(t-1) - 2u(t-2)  = 4u(t) - 2u(t-1) - 2u(t-2)$$
+
+
+\item 
+
+\begin{align*} 
+F(\Omega) &= \int_{-\tau}^{0} -\frac{t}{\tau} e^{-j\Omega t} dt + \int_{0}^{\tau} \frac{t}{\tau} e^{-j\Omega t} dt \\
+\intertext{Recall: $\int x e^{ax} dx = \frac{e^{ax}}{a^2} (ax - 1)$} &= -\frac{1}{\tau} \left[ \frac{e^{-j\Omega t}}{(-j\Omega)^2} (-j\Omega t - 1) \right]_{-\tau}^{0} + \frac{1}{\tau} \left[ \frac{e^{-j\Omega t}}{(-j\Omega)^2} (-j\Omega t - 1) \right]_{0}^{\tau} \\ &= \frac{1}{\tau \Omega^2} \left[ -1 - e^{j\Omega \tau} (j\Omega \tau - 1) - (e^{-j\Omega \tau}(-j\Omega \tau - 1) - (-1)) \right] \\ 
+&= \frac{1}{\tau \Omega^2} \left[ -j\Omega \tau e^{j\Omega \tau} + j\Omega \tau e^{-j\Omega \tau} + e^{j\Omega \tau} + e^{-j\Omega \tau} - 2 \right] \\ 
+&= \frac{2}{\tau \Omega^2} \left[ \Omega \tau \sin(\Omega \tau) + \cos(\Omega \tau) - 1 \right] 
+\end{align*}
+
+\end{enumerate}
+
+Closed form : $$ f(t) = \frac{t}{\tau}[ u(t) - u(t-\tau)] - \frac{t}{\tau}[ u(-t) - u(-t-\tau)] $$
+\end{answerbox}
+
+\section{Inverse Fourier Transform (10 Points)}
+From the definition of Inverse Fourier Transform
+
+\begin{multiequation}
+f(t) = \frac{1}{2\pi}\int_{-\infty}^\infty F(\Omega) e^{j\Omega t}d\Omega
+\end{multiequation}
+find the inverse Fourier transform of the spectrum below:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/Ch04_DoubleParabola_Signal.pdf}
+\caption{$x(t)$}
+\label{fig:Ch04_DoubleParabola_Signal}
+\end{figure}
+
+\textbf{Hint:} Use Integral formula: $\int x^2 e^{ax}dx = \frac{e^{ax}}{a^3}\bigg( a^2 x^2 - 2ax +2 \bigg)$.
+
+\begin{answerbox}
+
+
+\begin{align*} f(t) &= \frac{1}{2\pi} \int_{-\Omega_0}^{\Omega_0} \Omega^2 e^{j\Omega t} d\Omega \\ \intertext{Recall: $\int x^2 e^{ax} dx = \frac{e^{ax}}{a^3} (a^2 x^2 - 2ax + 2)$} f(t) &= \frac{1}{2\pi} \left[ \frac{e^{j\Omega t}}{(jt)^3} ((jt)^2 \Omega^2 - 2jt\Omega + 2) \right]_{-\Omega_0}^{\Omega_0} \\ &= -\frac{1}{j^2 2\pi t^3} \left[ e^{j\Omega_0 t} (-t^2 \Omega_0^2 - 2jt\Omega_0 + 2) - e^{-j\Omega_0 t} (-t^2 \Omega_0^2 + 2jt\Omega_0 + 2) \right] \\ &= \frac{1}{\pi t^3 2j} \left[ (e^{j\Omega_0 t} - e^{-j\Omega_0 t})(t^2 \Omega_0^2 - 2) + 2jt\Omega_0 (e^{j\Omega_0 t} + e^{-j\Omega_0 t}) \right] \\ &= \frac{\sin(\Omega_0 t) (t^2 \Omega_0^2 - 2)}{\pi t^3} + \frac{2\Omega_0 \cos(\Omega_0 t)}{\pi t^2} \end{align*}
+
+\end{answerbox}
+
+\vspace{20pt}
+
+\hrule
+
+\vspace{20pt}
+
+
+{{\LARGE \textbf{Practice}}}
+
+\section{Rectangular Pulse Fourier Transform (20 Points)}
+
+The rectangular pulse is defined by 
+
+\begin{multiequation}
+x(t) = \begin{cases}    
+1 , \quad |t| \leq |a|\\
+0, \quad |t| > |a|
+\end{cases}
+\end{multiequation}
+
+Name the MATLAB file corresponding to this code as \texttt{rectangular\_pulse\_hw05.m}. You will not choose any other file name while making submission. Your code should not start with a function definition.
+
+\begin{enumerate}
+    \item Write a MATLAB program to plot the signal $x(t)$.  \textbf{(5 points)}.
+    \item Find the Fourier transform $X(\Omega)$ analytically (i.e. mathematically) of $x(t)$. \textbf{(10 points)}.
+    \item Write a MATLAB program to plot the magnitude spectrum $|X(\Omega)|$ vs $\Omega$. \textbf{(5 points)}.
+\end{enumerate}
+
+\begin{answerbox}
+ \begin{enumerate}
+        \item 
+
+    
+    \begin{minted}{matlab}
+    
+a = 2.0; % You can choose any other value
+t = -5:0.01:5;  
+x = zeros(size(t));  % Initialize 'x' with zeros
+% Apply the piecewise function
+x(abs(t) <= abs(a)) = 1;
+f= figure;
+f.Position = [554, 456, 1300, 420];
+plot(t,x, 'LineWidth',2);
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+title('x(t)', 'Interpreter','latex');
+ylim([-1.5, 1.5]);
+set(gca, 'FontSize', 18);
+\end{minted}
+
+
+\includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q1.pdf}
+
+
+\item 
+
+\begin{multiequation}
+    X(\Omega) & = \int_{-\infty}^\infty x(t) e^{-j\Omega t} dt\\
+    & = \int_{-a}^0 1\cdot e^{-j\Omega t} dt + \int_0^a e^{-j\Omega t} dt\\
+    & = \cfrac{e^{-j\Omega t}}{-j\Omega}|_{-a}^0 +  \cfrac{e^{-j\Omega t}}{-j\Omega}|_{0}^a\\
+    & = \cfrac{1 - e^{j\Omega a} }{-j\Omega} + \cfrac{e^{-j\Omega a} -1 }{-j\Omega}\\
+    & = \cfrac{-e^{j\Omega a} + e^{-j\Omega a}}{-j\Omega} = \cfrac{e^{j\Omega a} - e^{-j\Omega a}}{j\Omega} = \cfrac{e^{j\Omega a} - e^{-j\Omega a}}{2j\Omega}\cdot 2\\
+    & = \cfrac{2\sin(\Omega a)}{\Omega}\cdot \cfrac{a}{a} = 2a \textrm{sinc} (\Omega a) \quad  \textrm{Here, } \textrm{sinc}(x) = \cfrac{\sin(x)}{x}
+\end{multiequation}
+
+        \item 
+
+    
+    \begin{minted}{matlab}
+    
+w = -10:0.01:10;
+X = sin(w.*a)./w;
+
+f= figure;
+f.Position = [554, 456, 1300, 420];
+plot(w,X, 'LineWidth',2);
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+title('$|X(\Omega)|$', 'Interpreter','latex');
+ylim([-1.5, 2.5]);
+set(gca, 'FontSize', 18);
+exportgraphics(f, '../figures/CPE381_FA24_HW5_Q1_mag_spectrum.pdf');
+\end{minted}
+
+
+\includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q1_mag_spectrum.pdf}
+
+\textbf{Note: Some students might plot abs(X) to give the correct magnitude spectrum when $X$ is a complex number. However, when X is a real number, then the abs function will make the negative part positive.}
+
+    \end{enumerate}
+\end{answerbox}
+
+\section{Numerical Fourier Transform (25 Points)}
+
+In this part of the homework, you are required to compute Fourier Transform of a signal numerically. However, if you notice, the intgeral formula contains $\Omega$'s limits from  $-\infty$ to $\infty$. That cannot be achieved in practice while coding numerically. Hence, we need to specify maximum value of $\pm \Omega$ while computing numerical integration. Let's call it $\pm\Omega_{max}$.
+
+\begin{enumerate}
+
+\item Compute Numerical Fourier Transform of the signal $f(t)$ provided in Figure~\ref{fig:Ch04_DoubleTriangle_Signal}. Use $\tau = 3.0$, Maximum Time $T_{max} = 6.0$, $ \Omega_{max} = 50.0$. Select number of frequency points = 1000, Number of time points = 1000. Use MATLAB's \texttt{trapz} function fo computing numerical integration. DO NOT USE MATLAB's \texttt{fft} function for computing Fourier transform. Please refer the implementation \url{https://github.com/rahulbhadani/CPE381_FA25/blob/main/Code/Ch05_Numerical_Fourier_Transform.m} provided as a part of your course repository for your implementation. You must provided code as a part of your submission. Name the MATLAB file corresponding to this code as \texttt{numericalFT\_hw05.m}. Your code should not start with a function definition. You will not choose any other file name while making submission. \hfill \textbf{(15 Points)}
+
+
+\item Create several plots: (i) Plot of actual signal $f(t)$, (ii) Plot of Magnitude Spectrum $|F(\Omega)|$ vs $\Omega$, (iii) Plot of Phase Spectrum $\angle F(\Omega)$ vs $\Omega$, (iv) Plot of Real Part of $F(\Omega)$ vs $\Omega$, (v) Plot of Imaginary Part of $F(\Omega)$ vs $\Omega$ (vi) Plot of Error of $| F_n(\Omega) - F_a(\Omega)|$ where $F_n(\Omega) $ denotes numerically computed Fourier transform, and $F_a(\Omega)$ denotes analytical fourier transfor compute in \textbf{Problem}~\ref{sec:doubletriangle2}-\ref{sec:doubletriangle2_2}. Each of the first five plots must be overlaid with corresponding graph calculated from the true analytical solution obtained in \textbf{Problem}~\ref{sec:doubletriangle2}-\ref{sec:doubletriangle2_2}. You must provided those plots as a part of your submission. \hfill \textbf{(10 Points)}
+
+\end{enumerate}
+
+
+\begin{answerbox}
+
+ \includegraphics[width=0.95\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/HW05_Numerical_Fourier_Transform.pdf}
+ 
+ \textbf{Note that phase spectrum of numerical solution may not match of analytical solution if only real part of spectrum is not used.}
+ 
+ So instead of \texttt{plot(Omega, angle(real(F\_Omega)), 'g', 'LineWidth', 2);}
+ 
+ if you use
+ 
+ \texttt{plot(Omega, angle(F\_Omega), 'g', 'LineWidth', 2);}
+ 
+ your phase spectrum will be different.
+
+    \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+fontsize=\footnotesize
+]
+{matlab}
+clear all; close all; clc;
+
+% Parameters
+T_max = 6;          % Maximum time (should cover the signal duration)
+N_t = 1000;        % Number of time points
+Omega_max = 50;     % Maximum frequency to compute
+N_Omega = 1000;     % Number of frequency points
+
+% Time vector
+t = linspace(-T_max, T_max, N_t);
+dt = t(2) - t(1);
+
+% Define the function f(t) 
+
+u = @(t) heaviside(t);
+r = @(t) max(0, t);
+tau = 3.0;
+doubletriangle = @(t) (t./tau).*( u(t) - u(t-tau));
+
+
+t = -6.5:0.0001:6.5;
+f = doubletriangle(t) + doubletriangle(-t);
+
+
+% Frequency vector
+Omega = linspace(-Omega_max, Omega_max, N_Omega);
+
+% Initialize Fourier transform
+F_Omega = zeros(size(Omega));
+
+% Numerical integration for each frequency
+for k = 1:length(Omega)
+    integrand = f .* exp(-1j * Omega(k) * t);
+    F_Omega(k) = trapz(t, integrand);  % Trapezoidal integration
+end
+
+% Analytical solution for comparison
+F_analytical = (2./(tau.* Omega.^2)).* (Omega.* tau.*sin(Omega.*tau) + cos(Omega.*tau) - 1);
+% Plot results
+figure('Position', [100, 100, 1500, 800]);
+% Plot 1: Time domain signal
+subplot(2,3,1);
+plot(t, f, 'b', 'LineWidth', 2);
+hold on;
+xlabel('Time t');
+ylabel('f(t)');
+title('Time Domain: u(t) - u(t-2)');
+xlim([-6, 6]);
+ylim([-0.2, 1.2]);
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+xlabel('Time','Interpreter', 'latex');
+set(gca, 'FontSize', 15);
+grid on;
+grid minor;
+
+
+% Plot 2: Magnitude of Fourier transform
+subplot(2,3,2);
+plot(Omega, abs(F_Omega), 'r', 'LineWidth', 2);
+hold on;
+plot(Omega, abs(F_analytical), 'k--', 'LineWidth', 1);
+xlabel('Frequency \Omega', 'Interpreter','latex');
+ylabel('|F(\Omega)|');
+title('Magnitude Spectrum');
+legend('Numerical', 'Analytical', 'Location', 'best');
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+xlabel('$\Omega$','Interpreter', 'latex');
+set(gca, 'FontSize', 15);
+grid on;
+grid minor;
+
+
+% Plot 3: Phase of Fourier transform
+subplot(2,3,3);
+plot(Omega, angle(real(F_Omega)), 'g', 'LineWidth', 2);
+hold on;
+plot(Omega, angle(F_analytical), 'k--', 'LineWidth', 1);
+xlabel('Frequency \Omega');
+ylabel('angle F(\Omega)');
+title('Phase Spectrum');
+legend('Numerical', 'Analytical', 'Location', 'best');
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+xlabel('$\Omega$','Interpreter', 'latex');
+set(gca, 'FontSize', 15);
+grid on;
+grid minor;
+
+
+
+% Plot 4: Real part
+subplot(2,3,4);
+plot(Omega, real(F_Omega), 'm', 'LineWidth', 2);
+hold on;
+plot(Omega, real(F_analytical), 'k--', 'LineWidth', 1);
+xlabel('Frequency \Omega');
+ylabel('Re[F(\Omega)]');
+title('Real Part');
+legend('Numerical', 'Analytical', 'Location', 'best');
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+xlabel('$\Omega$','Interpreter', 'latex');
+set(gca, 'FontSize', 15);
+grid on;
+grid minor;
+
+
+% Plot 5: Imaginary part
+subplot(2,3,5);
+plot(Omega, imag(F_Omega), 'c', 'LineWidth', 2);
+hold on;
+plot(Omega, imag(F_analytical), 'k--', 'LineWidth', 1);
+xlabel('Frequency \Omega');
+ylabel('Im[F(\Omega)]');
+title('Imaginary Part');
+legend('Numerical', 'Analytical', 'Location', 'best');
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+xlabel('$\Omega$','Interpreter', 'latex');
+set(gca, 'FontSize', 15);
+grid on;
+grid minor;
+
+
+
+% Plot 6: Error comparison
+subplot(2,3,6);
+error = abs(F_Omega - F_analytical);
+semilogy(Omega, error, 'k', 'LineWidth', 2);
+xlabel('Frequency \Omega');
+ylabel('Absolute Error');
+title('Numerical vs Analytical Error');
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+xlabel('$\Omega$','Interpreter', 'latex');
+set(gca, 'FontSize', 10);
+grid on;
+grid minor;
+
+
+
+% Display numerical results at specific frequencies
+fprintf('Fourier Transform Results:\n');
+fprintf('Omega\t\tNumerical\t\tAnalytical\t\tError\n');
+fprintf('------------------------------------------------\n');
+
+test_Omegas = [0, 1, 2, 5, 10];
+for i = 1:length(test_Omegas)
+    [~, idx] = min(abs(Omega - test_Omegas(i)));
+    fprintf('%.1f\t', Omega(idx));
+    fprintf('%.6f%+.6fj\t', real(F_Omega(idx)), imag(F_Omega(idx)));
+    fprintf('%.6f%+.6fj\t', real(F_analytical(idx)), imag(F_analytical(idx)));
+    fprintf('%.2e\n', error(idx));
+end
+
+% Special check at Omega=0
+[~, zero_idx] = min(abs(Omega));
+fprintf('\nAt Omega=0:\n');
+fprintf('Numerical: %.6f%+.6fj\n', real(F_Omega(zero_idx)), imag(F_Omega(zero_idx)));
+fprintf('Analytical: %.6f%+.6fj\n', real(F_analytical(zero_idx)), imag(F_analytical(zero_idx)));
+fprintf('Expected area: 2.000000\n');
+\end{minted}
+
+\end{answerbox}
+
+
+\section{Filter Design (35 points)}
+
+Note: For this implementation, name your MATLAB script as \texttt{filter\_design\_sine\_hw05.m}. Your code should not start with a function definition. You will not choose any other file name while making submission.
+
+Consider a sine wave as $x(t) = \sin(2\pi t)$.
+\begin{enumerate}
+    \item What's the fundamental period of $x(t)$? \hfill \textbf{(2 points)}.
+    
+    \item Write a MATLAB script to plot $x(t)$. Using the sampling frequency \texttt{fs} as 100 Hz. Provide the plot as a part of your submission. \hfill \textbf{(2 points)}.
+    
+    \item Compute its Fourier Transform numerically using MATLAB using \texttt{fft} function. Do not use symbolic computation. Check the lecture slides, and course GitHub repo for an example code at \url{https://github.com/rahulbhadani/CPE381_FA25/blob/main/Code/Ch05_speed_fourier.m}. Plot the magnitude spectrum as a function of  frequency $\Omega$. Provide the plot as a part of your submission. \hfill \textbf{(10 points)}
+    
+    \item Create a sine wave $\eta(t)$ of a frequency ten times that of $x(t)$ with an amplitude 10\% of the amplitude of $x(t)$. Add $\eta(t)$ to the original sine wave so that $y(t) = \eta(t) + x(t)$. Plot $y(t)$. Provide the plot as a part of your submission. \hfill \textbf{(2 points).}
+    
+    \item Compute the Fourier transform of $y(t)$ using \texttt{fft} function and plot its Magnitude spectrum $|Y(\Omega)|$ as a function of $\Omega$. Explain in two sentences how the magnitude spectrum of $y(t)$ differs from that of $x(t)$. \hfill \textbf{(4 points)}.
+    \item Now, we will design a filter to remove high-frequency noise from $y(t)$. We will design a low-pass filter using $\texttt{butter}$ function (that implements Butterworth filter). Choose the filter order of $4$ and a cutoff frequency of $5 Hz$.
+
+    An example syntax for \texttt{butter} is:
+
+    % Design the low-pass filter
+    \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize
+]
+{matlab}
+[b, a] = butter(order, cutoff_freq / (fs/2), 'low');
+\end{minted}
+\texttt{fs} is the sampling frequency.
+
+Write down filter coefficients b, and a. \hfill \textbf{(5 points)}.
+
+\item Now, we will use the filter to clean the noisy sine wave $y(t)$. The syntax is as follows
+
+    \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize
+]
+{matlab}
+filtered_sine = filter(b, a, noisy_sine);
+\end{minted}
+
+Plot the filtered sine wave. Provide the plot as a part of your submission. \hfill \textbf{(5 points)}.
+
+\item Report the mean squared error between the original signal $x(t)$ and the filtered sine wave. \hfill \textbf{(5 points)}.
+
+\end{enumerate}
+
+
+\begin{answerbox}
+
+\begin{enumerate}
+
+\item Fundamental period is $T_0 = 2\pi/2 \pi = 1$
+\item See code-snippet.
+
+            \includegraphics[width=0.5\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q3_Sin.pdf}
+
+\item See code-snippet.
+
+         \includegraphics[width=0.5\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q3_Sin_Fourier_Magnitude.pdf}
+
+         \textbf{Note: some students might have used \texttt{fftshift(fft(x))}. In such case, the plot would look like as follows:}
+
+           \includegraphics[width=0.5\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q3_Sin_Fourier_Magnitude_FFTShift.pdf}
+\item See code-snippet. 
+
+\textbf{Note: If you took 20*log10 of Fourier transform magnitude. In that case, the shape will look different, but that's also a correct answer}.
+        
+        $y(t)$
+
+
+           \includegraphics[width=0.5\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q3_NoisySin.pdf}
+
+
+\item 
+
+            \includegraphics[width=0.5\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q3_NoisySin_Fourier_Magnitude.pdf}
+            
+             \textbf{Note: some students might have used \texttt{fftshift(fft(y))}. In such case, the plot would look like as follows:}
+             
+     \includegraphics[width=0.5\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q3_NoisySin_Fourier_Magnitude_FFTShift.pdf}
+
+             With an added high-frequency noise, we will see another secondary peak in the magnitude spectrum
+\item See code-snippet. 
+
+Filter coefficients: 
+
+    \texttt{b = [0.0004166   0.0016664   0.0024996   0.0016664   0.0004166], a = [1     -3.1806      3.8612     -2.1122     0.43827]}
+   
+\item    
+
+
+\includegraphics[width=0.5\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q3_FilteredSin.pdf}
+
+\item Mean Squared Error: 0.11736
+
+ \end{enumerate}
+ 
+ textbf{Code-snippet}:
+
+    \begin{minted}{matlab}
+    
+%% Define the time period
+T = 1;
+
+% Define the sampling frequency
+fs = 100; % Hz
+% Generate the time array
+t = 0:1/fs:T;
+% Generate the sine wave
+x = sin(2*pi/T*t);
+% Plot the sine wave
+fig = figure;
+plot(t, x,'LineWidth',2,'color', '#ff3453')
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+ylim([-1.5, 1.5]);
+
+xlabel('Time (s)', 'Interpreter','latex');
+ylabel('Amplitude', 'Interpreter','latex');
+title('$sin(2\pi t)$', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+    '../figures/CPE381_FA24_HW5_Q3_Sin.pdf');
+
+%%
+%X = fft(x);
+X = fftshift(fft(x));
+% Plot the magnitude spectrum
+N = length(X); % number of points in fft
+f = (-N/2:N/2-1)*(fs/N); % frequency vector
+
+fig = figure;
+plot(f, abs(X) ,'LineWidth',2, 'color', '#ff0053')
+xlabel('Frequency (Hz)', 'Interpreter','latex');
+
+ylabel('Magnitude', 'Interpreter','latex');
+title('Magnitude Spectrum $|X(\Omega)|$',  'Interpreter','latex');
+
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+    '../figures/CPE381_FA24_HW5_Q3_Sin_Fourier_Magnitude_FFTShift.pdf');
+
+
+fig = figure;
+plot(f, angle(X) ,'LineWidth',2, 'color', '#ff0053')
+xlabel('Frequency (Hz)', 'Interpreter','latex');
+
+ylabel('Phase', 'Interpreter','latex');
+title('Phase Spectrum $|X(\Omega)|$',  'Interpreter','latex');
+
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+    '../figures/CPE381_FA24_HW5_Q3_Sin_Fourier_Phase_FFTShift.pdf');
+
+
+%%
+
+% Define the noise frequency and amplitude
+noise_freq = 10;  % 10 times the sine wave frequency
+noise_amp = 0.1;  % 10% of the sine wave amplitude
+
+% Add high frequency noise to the sine wave
+noisy_sine = add_high_freq_noise(t, x, noise_freq, noise_amp);
+
+
+fig = figure;
+% Plot the original and noisy sine waves
+plot(t, x,'LineWidth',2,'color', '#ff3453');
+hold on;
+plot(t, noisy_sine,'LineWidth',2,'color', '#0034f3')
+legend('Original Sine Wave', 'Noisy Sine Wave');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+ylim([-1.5, 1.5]);
+
+xlabel('Time (s)', 'Interpreter','latex');
+ylabel('Amplitude', 'Interpreter','latex');
+title('Sine Waves', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+exportgraphics(fig, '../figures/CPE381_FA24_HW5_Q3_NoisySin.pdf');
+
+%%
+%Y = fft(noisy_sine);
+Y = fftshift(fft(noisy_sine));
+% Plot the magnitude spectrum
+N = length(Y); % number of points in fft
+f = (-N/2:N/2-1)*(fs/N); % frequency vector
+
+fig = figure;
+plot(f, abs(Y) ,'LineWidth',2, 'color', '#ff0053')
+xlabel('Frequency (Hz)', 'Interpreter','latex');
+
+ylabel('Magnitude', 'Interpreter','latex');
+title('Magnitude Spectrum of Noisy Sine Wave',  'Interpreter','latex');
+
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+    '../figures/CPE381_FA24_HW5_Q3_NoisySin_Fourier_Magnitude_FFTShift.pdf');
+
+
+fig = figure;
+plot(f, angle(X) ,'LineWidth',2, 'color', '#ff0053')
+xlabel('Frequency (Hz)', 'Interpreter','latex');
+
+ylabel('Phase', 'Interpreter','latex');
+title('Phase Spectrum of Noisy Sine Wave',  'Interpreter','latex');
+
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+    '../figures/CPE381_FA24_HW5_Q3_NoisySin_Fourier_Phase_FFTShift.pdf');
+
+
+%%
+
+% Define the filter order and cutoff frequency
+order = 4;
+cutoff_freq = 5;  % Hz
+
+% Design the low-pass filter
+[b, a] = butter(order, cutoff_freq / (fs/2), 'low');
+
+% Print the filter coefficients
+fprintf('Filter coefficients: b = [%s], a = [%s]\n', num2str(b), num2str(a));
+
+filtered_sine = filter(b, a, noisy_sine);
+
+% Plot the original and filtered sine waves
+fig = figure;
+% Plot the original and noisy sine waves
+plot(t, x,'LineWidth',2,'color', '#ff3453');
+hold on;
+plot(t, noisy_sine,'LineWidth',2,'color', '#559982');
+plot(t, filtered_sine,'LineWidth',2,'color', '#0034f3')
+legend('Original Sine Wave', 'Noisy Sine Wave', 'Filtered Sine Wave');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+ylim([-1.5, 1.5]);
+
+xlabel('Time (s)', 'Interpreter','latex');
+ylabel('Amplitude', 'Interpreter','latex');
+title('Sine Waves', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+    '../figures/CPE381_FA24_HW5_Q3_FilteredSin.pdf');
+
+% MSE
+MSE = mean((x - filtered_sine).^2);
+fprintf('Mean Squared Error: %.5f\n', MSE);
+
+function noisy_sine = add_high_freq_noise(t, y, noise_freq, noise_amp)
+    % Generate high frequency noise
+    noise = noise_amp * sin(2*pi*noise_freq*t);
+    
+    % Add noise to the sine wave
+    noisy_sine = y + noise;
+end
+
+
+\end{minted}
+
+
+\end{answerbox}
+
+\section{Filtering a Real Signal (35 points)}
+
+Note: For this implementation, name your MATLAB script as \texttt{filter\_design\_acceleration\_hw05.m}. Your code should not start with a function definition. You will not choose any other file name while making submission.
+
+\begin{enumerate}
+    \item Download an acceleration data from \url{https://github.com/rahulbhadani/CPE381_FA25/blob/main/Data/accel.csv}, and read into MATLAB. The unit of the acceleration is $m/s^2$. Plot the signal as a function of time. Provide the plot as a part of your submission. \hfill  \textbf{(5 points)}
+    
+    \item Perform Fourier transform on the data using \texttt{fft} function. \hfill \textbf{(5 points)}. Note that the signal is not uniformly sampled. Hence, you need to determine the average sampling frequency from the timestamp provided in the data file. \hfill \textbf{(10 points)}
+
+    \item Design a low pass filter using \texttt{butter} function with cutoff frequency $2 Hz$ and choose the order as 4.
+    Write down filter coefficients b, and a. \hfill \textbf{(5 points)}.
+
+    \item Use the filter coefficients with \texttt{filter} function to smoothened-out the acceleration data. Plot the acceleration data along with the smoothened-out acceleration data on the same plot, and also create another plot between 130 - 133 seconds to zoom out and visualize the smoothened-out acceleration signal. Provide the plot as a part of your submission. \hfill \textbf{(5 points)}
+
+        \item Plot the Magnitude and Phase spectrum of the Fourier Transform of the origin acceleration data and smoothened-out acceleration on the same plot for the comparison (Magnitude and Phase spectrum will be on separate plots). Provide the plot as a part of your submission. \hfill \textbf{(5 points)}
+\end{enumerate}
+
+\begin{answerbox}
+    \begin{enumerate}
+\item See code-snippet.
+
+     \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q4_Acceleration.pdf}
+
+\item 
+
+See code-snippet
+
+Optional (no points deducted for not showing these): plots:
+
+     \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q4_Acceleration_Magnitude_Spectrum.pdf}
+
+          \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q4_Acceleration_Phase_Spectrum.pdf}
+
+     \item 
+
+     Filter coefficients:\texttt{ b = [0.00046901    0.001876    0.002814    0.001876  0.00046901], a = [1     -3.1537      3.8011     -2.0663     0.42636]}
+
+\item 
+
+    \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q4_Filtered_Acceleration.pdf}
+
+  \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q4_Filtered_Acceleration_zoomed.pdf}
+
+\item 
+
+  \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q4_FilteredAcceleration_Magnitude_Spectrum.pdf}
+
+    \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW5_Q4_Filtered Acceleration_Phase_Spectrum.pdf}
+    
+    \end{enumerate}
+
+\textbf{Code-snippet:}
+
+    \begin{minted}{matlab}
+    
+
+
+csv_file = '../Data/accel.csv';
+
+
+% Read the acceleration data from the CSV file
+data = readtable(csv_file);
+acceleration = data.Message;
+
+% Plot the acceleration data
+fig = figure;
+fig.Position = [554, 456, 1300, 420];
+plot(data.Time, acceleration, 'LineWidth',2,'color', '#ff3453');
+title('Acceleration Data', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('Time (s)', 'Interpreter','latex');
+ylabel('$m/s^2$', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW5_Q4_Acceleration.pdf');
+
+% Compute the Fourier transform of the acceleration data
+fs = 1 / mean(diff(data.Time));  % sampling frequency
+acceleration_fft = fft(acceleration);
+
+
+fig = figure;
+fig.Position = [554, 456, 1300, 420];
+plot((0:length(acceleration_fft)-1) * fs / length(acceleration_fft), ...
+    20.*log(abs(acceleration_fft)), 'LineWidth',2,'color', '#118853');
+title('Acceleration Data', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('Frequency (Hz)', 'Interpreter','latex');
+ylabel('Magnitude', 'Interpreter','latex');
+title('Magnitude Spectrum',  'Interpreter','latex');
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW5_Q4_Acceleration_Magnitude_Spectrum.pdf');
+
+
+fig = figure;
+fig.Position = [554, 456, 1300, 420];
+plot((0:length(acceleration_fft)-1) * fs / length(acceleration_fft), ...
+    angle(acceleration_fft), 'LineWidth',2,'color', '#111399');
+title('Acceleration Data', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('Frequency (Hz)', 'Interpreter','latex');
+ylabel('Phase', 'Interpreter','latex');
+title('Phase Spectrum',  'Interpreter','latex');
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW5_Q4_Acceleration_Phase_Spectrum.pdf');
+
+
+acceleration = data.Message;
+
+% Define the filter parameters
+fs = 1 / mean(diff(data.Time));  % sampling frequency
+cutoff_freq = 2;
+order = 4;
+
+
+% Design the low-pass filter
+[b, a] = butter(order, cutoff_freq / (fs/2), 'low');
+
+% Apply the filter to the acceleration data
+acceleration_filtered = filter(b, a, acceleration);
+
+ % Plot the acceleration data
+fig = figure;
+fig.Position = [554, 456, 1300, 420];
+plot(data.Time, acceleration, 'LineWidth',2,'color', ...
+    '#ff3453','DisplayName', 'Original Acceleration');
+hold on;
+plot(data.Time, acceleration_filtered, 'LineWidth',2, ...
+    'color', '#118853', 'DisplayName','Filtered Acceleration');
+title('Acceleration Data', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+legend;
+
+xlabel('Time (s)', 'Interpreter','latex');
+ylabel('$m/s^2$', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW5_Q4_Filtered_Acceleration.pdf');
+
+
+ % Plot the acceleration data
+fig = figure;
+fig.Position = [554, 456, 1300, 420];
+plot(data.Time, acceleration, 'LineWidth',2,'color', ...
+    '#ff3453','DisplayName', 'Original Acceleration');
+hold on;
+plot(data.Time, acceleration_filtered, 'LineWidth',2, ...
+    'color', '#118853', 'DisplayName','Filtered Acceleration');
+title('Acceleration Data', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+legend;
+xlim([130, 134]);
+
+xlabel('Time (s)', 'Interpreter','latex');
+ylabel('$m/s^2$', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW5_Q4_Filtered_Acceleration_zoomed.pdf');
+
+% Compute the Fourier transform of the acceleration data
+fs = 1 / mean(diff(data.Time));  % sampling frequency
+filtered_acceleration_fft = fft(acceleration_filtered);
+
+
+fig = figure;
+fig.Position = [554, 456, 1300, 420];
+plot((0:length(acceleration_fft)-1) * fs / length(acceleration_fft), ...
+    20.*log(abs(acceleration_fft)), 'LineWidth',2,'color', '#118853', ...
+    'DisplayName', 'Original Acceleration');
+hold on;
+plot((0:length(filtered_acceleration_fft)-1) * fs / length(filtered_acceleration_fft), ...
+    20.*log(abs(filtered_acceleration_fft)), 'LineWidth',2,'color', '#881153', ...
+    'DisplayName', 'Filtered Acceleration');
+alpha(.5);
+title('Acceleration Data (Unfiltered and Filtered)', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('Frequency (Hz)', 'Interpreter','latex');
+ylabel('Magnitude', 'Interpreter','latex');
+title('Magnitude Spectrum',  'Interpreter','latex');
+set(gca, 'FontSize', 18);
+legend;
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW5_Q4_FilteredAcceleration_Magnitude_Spectrum.pdf');
+
+
+fig = figure;
+fig.Position = [554, 456, 1300, 420];
+plot((0:length(acceleration_fft)-1) * fs / length(acceleration_fft), ...
+    angle(acceleration_fft), 'LineWidth',2,'Color',[0.9 0.1 0.2 0.3],...
+    'DisplayName', 'Original Acceleration');
+hold on;
+plot((0:length(filtered_acceleration_fft)-1) * fs / length(filtered_acceleration_fft), ...
+    angle(filtered_acceleration_fft), 'LineWidth',2,'Color',[0.2 0.5 0.9 0.4], ...
+    'DisplayName', 'Filtered Acceleration');
+title('Acceleration Data', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('Frequency (Hz)', 'Interpreter','latex');
+ylabel('Phase', 'Interpreter','latex');
+title('Phase Spectrum',  'Interpreter','latex');
+set(gca, 'FontSize', 18);
+legend;
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW5_Q4_Filtered Acceleration_Phase_Spectrum.pdf');
+
+
+% Compute the Mean Squared Error (MSE) 
+% between original and filtered acceleration data
+mse = mean((acceleration - acceleration_filtered).^2);
+
+% Print the MSE
+fprintf('Mean Squared Error (MSE): %f\n', mse);
+
+\end{minted}
+
+
+    \end{answerbox}
+
+
+\begin{center}
+   \S - \S - \S
+\end{center}
+
+
+\end{document}
