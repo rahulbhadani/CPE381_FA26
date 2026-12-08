@@ -1,0 +1,662 @@
+\documentclass[12pt, xcolor=dvipsnames,svgnames,x11names]{article}
+
+% ============================================================
+% Homework identity
+% ============================================================
+\newcommand{\hw}{Homework 7}
+\newcommand{\hwtopic}{Sampling Theorem}
+\newcommand{\duedate}{December 05, 2026, 11:59 PM}
+\newcommand{\totalpoints}{65}
+\newcommand{\hwturnin}{hw07}
+
+\input{common}
+
+\usepackage{design}
+
+\pagestyle{fancy}
+
+\lhead{\footnotesize{\coursenumber, \courseterm}}
+\chead{}
+\rhead{\footnotesize{\emph{\hw}}}
+\lfoot{\footnotesize{\instructorname}}
+\cfoot{\footnotesize{\thepage}}
+\rfoot{\footnotesize{\textit{Last Revised:~\today}}\\ \footnotesize{The University of Alabama in Huntsville}}
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\newtcolorbox{answerbox}{
+  enhanced,
+  breakable,
+  sharp corners=northwest,
+  sharp corners=southeast,
+  colback=white,
+  colframe=red!75!black,
+  halign=left, 
+  boxrule=2pt, 
+  left=1em, 
+  right=1em, 
+  top=0.5em, 
+  bottom=0.5em, 
+  drop shadow=coolGray,
+  title=Answer
+}
+
+
+
+\newcommand{\showanswers}{no}
+
+\begin{document}
+
+
+\date{Due: \duedate}
+
+\maketitle
+
+\setlength{\unitlength}{1in}
+You are allowed to use a generative model-based AI tool for your assignment. However, you must submit an accompanying reflection report detailing how you used the AI tool, the specific query you made, and how it improved your understanding of the subject. You are also required to submit screenshots of your conversation with any large language model (LLM) or equivalent conversational AI, clearly showing the prompts and your login avatar. Some conversational AIs provide a way to share a conversation link, and such a link is desirable for authenticity. Failure to do so may result in actions taken in compliance with the plagiarism policy.
+
+Additionally, you must include your thoughts on how you would approach the assignment if such a tool were not available. Failure to provide a reflection report for every assignment where an AI tool is used may result in a penalty, and subsequent actions will be taken in line with the plagiarism policy.
+
+\subsection*{Submission instruction:}
+Upload a .pdf on Canvas with the format  \texttt{CPE381-LastFirst-HW-XX}. For example, if your name is Sam Wells, your file name should be \texttt{CPE381-WellsSam-HW-XX.pdf}.  If there is a programming assignment, then you should include your source code along with your PDF files in a zip file \texttt{CPE381-LastFirst-HW-XX.zip}. 
+Your submission must contain your name and UAH Charger ID or your UAH email address.  Please number your pages as well.
+\vskip 1em
+\hrule
+\vskip 1em
+
+
+
+%{{\LARGE \textbf{Theory}}}
+
+
+
+
+\section{Bandlimited (10 points)}
+
+State whether the following functions and band-limited or not. If they are band-limited, determine the Nyquist frequency \textbf{(5 points each)}.
+
+\begin{enumerate}
+
+    \item $\textbf{rect}\bigg(\cfrac{t}{3}\bigg)$
+
+    where
+    
+    \begin{multiequation}
+      \textbf{rect} \bigg(\cfrac{t}{a}\bigg) = \begin{cases}
+            1, \quad |t| \leq \cfrac{a}{2},\\
+            0, \quad \textrm{otherwise}
+        \end{cases}
+    \end{multiequation}
+
+    for a positive number $a$. 
+
+    \textbf{Hint: sketch the function.}
+
+
+    \item $\textrm{sinc}\bigg(\cfrac{x}{3}\bigg)$
+\end{enumerate}
+
+\begin{answerbox}
+    \begin{enumerate}
+    \item Its Fourier transform is 
+    
+    \begin{multiequation}
+    X(\Omega) & = \int_{-\infty}^\infty x(t) e^{-j\Omega t} dt\\
+    & = \int_{-{\tfrac{3}{2}}}^0 1\cdot e^{-j\Omega t} dt + \int_0^{\tfrac{3}{2}} e^{-j\Omega t} dt\\
+    & = \cfrac{e^{-j\Omega t}}{-j\Omega}\bigg|_{-{\tfrac{3}{2}}}^0 +  \cfrac{e^{-j\Omega t}}{-j\Omega}\bigg|_{0}^{\tfrac{3}{2}}\\
+    & = \cfrac{1 - e^{j\Omega {\tfrac{3}{2}}} }{-j\Omega} + \cfrac{e^{-j\Omega {\tfrac{3}{2}}} -1 }{-j\Omega}\\
+    & = \cfrac{-e^{j\Omega {\tfrac{3}{2}}} + e^{-j\Omega {\tfrac{3}{2}}}}{-j\Omega} = \cfrac{e^{j\Omega {\tfrac{3}{2}}} - e^{-j\Omega {\tfrac{3}{2}}}}{j\Omega} = \cfrac{e^{j\Omega {\tfrac{3}{2}}} - e^{-j\Omega {\tfrac{3}{2}}}}{2j\Omega}\cdot 2\\
+    & = \cfrac{2\sin(\Omega {\tfrac{3}{2}})}{\Omega}\cdot \cfrac{{\tfrac{3}{2}}}{{\tfrac{3}{2}}} = 2{\tfrac{3}{2}} \textrm{sinc} (\Omega {\tfrac{3}{2}}) =  3 \textrm{sinc} (\Omega {\tfrac{3}{2}}) \quad  \textrm{Here, } \textrm{sinc}(x) = \cfrac{\sin(x)}{x}
+\end{multiequation}
+
+
+
+     and the  $3\textrm{sinc}(~~)$ function has non-zero values out to infinity, so the function is not band-limited.
+
+    \item Its Fourier transform has $2\pi [ u(\Omega + \tfrac{1}{3}) - u(\Omega - \tfrac{1}{3})]$  which is zero for $|\Omega| > \cfrac{1}{3}$, hence the function is band-limited and the Nyquist frequency is $\Omega_{\max} = \cfrac{1}{3}$.
+\end{enumerate}
+\end{answerbox}
+
+
+\section{Nyquist Sampling Rate Condition \textbf{(25 points)}}
+
+
+\begin{enumerate}
+    \item Consider the signal $x(t) = 2 \cos(2\pi t + \pi/4)$, $0-\infty <t < \infty$, determine if it is bandlimited. \textbf{(5 points)}
+
+    \item Use $T_s = 0.1, 0.2, 0.3$, and $2$ seconds/sample as sampling periods, and for each of these write down their sampled version of the signal $x_s(t)$, and then find out whether the Nyquist sampling rate condition is satisfied and if the sampled signal looks like the original signal or not. \textbf{(10 points)}
+
+    \item Write a MATLAB code to plot continuous signal $x(t)$. Vary time from $t=0$ to $t=3.0, s$ Choose the sampling time of $T_s = 0.1 0.2, 0.3$, and $2$ seconds/sample and create 4 subplots in a single plot, showing original $x(t)$ and corresponding sampled signal $x_s(t)$ for each of the four $T_ss$. Make sure you plot the sampled signal using a stem plot. 
+    
+    \textbf{(10 points)}
+    
+\end{enumerate}
+
+
+\begin{answerbox}
+
+    
+
+\begin{enumerate}
+    \item  Since $x(t)$ only has frequency $2\pi$, it is bandlimited with $\Omega_{\max} = 2\pi$ rad/s.
+
+    \item For any $T_s$, the sampled signal can be written as 
+
+    \begin{multiequation}
+        x_s(t) = \sum_{n} 2\cos\bigg(2\pi n T_s + \cfrac{\pi}{4}\bigg) \delta(t - nT_s) 
+    \end{multiequation}
+
+Using $T_s = 0.1$ s/sample, the sampling frequency is 
+$\Omega_s = 2\pi/0.1 = 20\pi > 2\Omega_{\max}$ which satisfies the Nyquist sampling rate condition. 
+
+For $T_s = 0.2$ s/sample, the sampling frequency is 
+$\Omega_s = 2\pi/0.2 = 10\pi > 2\Omega_{\max}$ which satisfies the Nyquist sampling rate condition.
+
+For $T_s = 0.3$ s/sample, the sampling frequency is 
+$\Omega_s = 2\pi/0.3 = 6.67\pi > 2\Omega_{\max}$ which satisfies the Nyquist sampling rate condition.
+
+For $T_s = 2$ s/sample, the sampling frequency is 
+$\Omega_s = 2\pi/2 = \pi < 2\Omega_{\max}$ which \textbf{doesn't} satisfy the Nyquist sampling rate condition.
+
+    \item[3.] 
+    
+    \includegraphics[width=0.5\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/HW06_Q2_FA24_CPE381_FIG1.pdf}
+
+
+    \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/HW06_Q2_FA24_CPE381_FIG2.pdf}
+
+\end{enumerate}
+
+\textbf{Code:
+}
+
+\begin{minted}{matlab}
+
+%(C) Rahul Bhadani
+close all;
+t = 0:0.001:3;
+x = 2*cos(2.*pi.*t + pi./4);
+f = figure(1);
+f.Position = [265, 377, 1290, 849];
+
+plot(t, x,'LineWidth', 1.5);
+grid on;
+xlabel('Time','Interpreter', 'latex');
+hold on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', ...
+    [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+title('x(t)', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+exportgraphics(f, '../figures/HW06_Q2_FA24_CPE381_FIG1.pdf');
+
+%%
+
+f = figure(2);
+f.Position = [265, 377, 1290, 849];
+
+subplot(2, 2,1)
+T_s = 0.1;
+[ts1, xs1] = sampled_cosine(T_s);
+plot(t, x,'LineWidth', 1.5, 'DisplayName','x(t)');
+hold on;
+stem(ts1, xs1,'LineWidth', 1.5, ...
+    'DisplayName','$x_s(t)$, $T_s = 0.1$');
+grid on;
+xlabel('Time','Interpreter', 'latex');
+hold on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', ...
+    [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+title('x(t)', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+legend('Interpreter','latex');
+
+subplot(2, 2,2)
+T_s = 0.2;
+[ts1, xs1] = sampled_cosine(T_s);
+plot(t, x,'LineWidth', 1.5, 'DisplayName','x(t)');
+hold on;
+stem(ts1, xs1,'LineWidth', 1.5, ...
+    'DisplayName','$x_s(t)$, $T_s = 0.2$');
+grid on;
+xlabel('Time','Interpreter', 'latex');
+hold on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], ...
+    'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+title('x(t)', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+legend('Interpreter','latex');
+
+subplot(2, 2,3)
+T_s = 0.3;
+[ts1, xs1] = sampled_cosine(T_s);
+plot(t, x,'LineWidth', 1.5, 'DisplayName','x(t)');
+hold on;
+stem(ts1, xs1,'LineWidth', 1.5, ...
+    'DisplayName','$x_s(t)$, $T_s = 0.3$');
+grid on;
+xlabel('Time','Interpreter', 'latex');
+hold on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], ...
+    'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+title('x(t)', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+legend('Interpreter','latex');
+
+subplot(2, 2,4)
+T_s = 2.0;
+[ts1, xs1] = sampled_cosine(T_s);
+plot(t, x,'LineWidth', 1.5, 'DisplayName','x(t)');
+hold on;
+stem(ts1, xs1,'LineWidth', 1.5, ...
+    'DisplayName','$x_s(t)$, $T_s = 2.0$');
+grid on;
+xlabel('Time','Interpreter', 'latex');
+hold on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], ...
+    'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+title('x(t)', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+legend('Interpreter','latex');
+exportgraphics(f, '../figures/HW06_Q2_FA24_CPE381_FIG2.pdf');
+
+% Function to quantize signal
+function [t, x] = sampled_cosine(T_s)
+    t = 0:T_s:3.0;
+    x = 2*cos(2.*pi.*t + pi./4);
+end
+\end{minted}
+\end{answerbox}
+
+
+\section{Draw Again (10 points)}
+For the discrete-time signals, 
+
+\begin{multiequation}
+    x[n] = \begin{cases}
+        1, \quad n = -1, 0, 1\\
+        0.5, \quad n = 2\\
+        0, \quad \textrm{otherwise}
+    \end{cases}
+\end{multiequation}
+Sketch and label properly the following signals:
+
+\begin{enumerate}
+    \item $x[n-1]$, $x[-n]$, $x[2-n]$. \textbf{(3 points)}
+    \item The even components $x_e[n]$ of $x[n]$. \textbf{(3.5 points)}
+    \item The odd components $x_o[n]$ of $x[n]$. \textbf{(3.5 points)}
+\end{enumerate}
+
+
+\begin{answerbox}
+\begin{enumerate}
+    \item    
+    
+    \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW6_Q3_xn.pdf}
+
+\item Even function:
+\begin{multiequation}
+       x_e[n] & = 0.5(x[n] + x[-n] )\\
+       & = \begin{cases}
+           1, \quad n = -1, 0, 1\\
+           0.25, \quad n = -2, 2\\
+           0, \quad\text{otherwise}
+       \end{cases}
+\end{multiequation}
+
+ 
+\item Odd function:
+\begin{multiequation}
+       x_o[n] & = 0.5(x[n] - x[-n] )\\
+       & = \begin{cases}
+           -0.25, \quad n = -2\\
+           0.25, \quad n = 2\\
+           0, \quad\text{otherwise}
+       \end{cases}
+\end{multiequation}
+
+ \includegraphics[width=0.75\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW6_Q3_xn_even_odd.pdf}
+ 
+\end{enumerate}
+
+ \begin{minted}{matlab}
+
+% Define the signal x[n] using an anonymous function
+x = @(n) (n == -1 | n == 0 | n == 1) + 0.5 * (n == 2);
+
+% Evaluate the signal at specific values of n
+n = -5:1:5;
+x_values = x(n);
+
+% Plot the acceleration data
+fig = figure;
+fig.Position = [554, 456, 1300, 420];
+subplot(2,2,1)
+stem(n, x_values, 'LineWidth',2,'color', '#ff3453');
+title('x[n]', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('n', 'Interpreter','latex');
+ylabel('x[n]', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+% Display all ticks on the x-axis
+set(gca, 'XTick', n);
+
+x_values = x(n-1);
+subplot(2,2,2)
+stem(n, x_values, 'LineWidth',2,'color', '#ff3453');
+title('x[n-1]', 'Interpreter','latex');
+grid on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('n', 'Interpreter','latex');
+ylabel('x[n-1]', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+% Display all ticks on the x-axis
+set(gca, 'XTick', n);
+
+x_values = x(-n);
+subplot(2,2,3)
+stem(n, x_values, 'LineWidth',2,'color', '#ff3453');
+title('x[-n]', 'Interpreter','latex');
+grid on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('n', 'Interpreter','latex');
+ylabel('x[-n]', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+% Display all ticks on the x-axis
+set(gca, 'XTick', n);
+
+x_values = x(2-n);
+subplot(2,2,4)
+stem(n, x_values, 'LineWidth',2,'color', '#ff3453');
+title('x[2-n]', 'Interpreter','latex');
+grid on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('n', 'Interpreter','latex');
+ylabel('x[2-n]', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+% Display all ticks on the x-axis
+set(gca, 'XTick', n);
+
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW6_Q3_xn.pdf');
+
+fig = figure;
+fig.Position = [206   190   969   706];
+subplot(2,1,1)
+
+x_values = 0.5.*( x(n) + x(-n) );
+
+stem(n, x_values, 'LineWidth',2,'color', '#ff3453');
+title('$x_e[n]$', 'Interpreter','latex');
+grid on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('n', 'Interpreter','latex');
+ylabel('$x_e[n]$', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+% Display all ticks on the x-axis
+set(gca, 'XTick', n);
+
+subplot(2,1,2)
+
+
+x_values = 0.5.*( x(n) - x(-n) );
+
+
+stem(n, x_values, 'LineWidth',2,'color', '#ff3453');
+title('$x_o[n]$', 'Interpreter','latex');
+grid on;
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('n', 'Interpreter','latex');
+ylabel('$x_o[n]$', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+% Display all ticks on the x-axis
+set(gca, 'XTick', n);
+
+
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW6_Q3_xn_even_odd.pdf');
+
+
+\end{minted}
+\end{answerbox}
+
+
+
+\section{Impulse Response (20 points)}
+
+\begin{enumerate}
+    \item Determine the impulse response $h[n]$ of an LTI system represented by the difference equation
+\begin{multiequation}
+    y[n] = -0.5y[n-1] + x[n]
+\end{multiequation}
+where $x[n]$ is the input , $y[n]$ is the output and the initial conditions are zero. \textbf{(5 points)}
+
+\item Find $y[n]$ analytically when the input is 
+
+\begin{multiequation}
+    x[n] = \begin{cases}
+        1, \quad 0\leq n \leq 2\\
+        0, \quad \textrm{otherwise}
+    \end{cases}
+\end{multiequation}
+
+\item Compute $y[n]$ using \texttt{for} loop by implementing in MATLAB and plot for n = 1:20.  Use the analytical solution obtained from the previous part of this question to plot separately and compare your result. \textbf{(10 points)}
+\end{enumerate}
+
+
+\begin{answerbox}
+    \begin{enumerate}
+        \item Impulse response $h[n]$ is the output $y[n]$ when $x[n] = \delta[n]$.
+
+
+        Hence, 
+\begin{multiequation}
+    h[n] = -0.5h[n-1] + \delta[n]
+\end{multiequation}
+
+To get a closed form, considering a system to be a causal system, $h[-1] = 0$, and $\delta[n] = 1$ for $n=0$, and $0$ for $n \neq 0$, we can write
+
+\begin{multiequation}
+    h[0] & = -0.5h[-1] + \delta[n]\\
+    & = 1 = u[0]\\
+    h[1] & = -0.5h[0] = -0.5 = -0.5u[1]\\
+    h[2] & = -0.5h[1] = -0.5 \times -0.5u[2]\\
+    h[3] & = -0.5h[2] = -0.5 \times  -0.5 \times -0.5u[3]\\
+    & \vdots\\
+    h[n] & = (-1)^n 0.5^n u[n]
+\end{multiequation}
+
+\item $x[n]$ can be written as
+
+$x[n] = \delta[0] + \delta[1] + \delta[2] = \delta[n] + \delta[n-1] + \delta[n-2]$
+
+then, 
+
+by linearity, 
+
+$y[n] = (-1)^n 0.5^n u[n] + (-1)^n 0.5^{n-1} u[n-1] + (-1)^n 0.5^{n-2} u[n-2]$
+
+
+How did we arrive at this:
+
+\begin{itemize}
+    \item If $\delta[n]$ (which is basically $\delta[0]$) is the input, then the output is $h[n]$, and since the system we study is an LTI system, if the input is $\delta[1]$ or $\delta[n-1]$, the output is $h[n-1]$. Additionally, due to the additivity property, if the input is $ \delta[n] + \delta[n-1] + \delta[n-2]$, then then the output is $h[n] + h[n-1] + h[n-2]$
+
+    
+\end{itemize}
+
+ \includegraphics[width=1.0\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_FA24_HW6_Q4.pdf}
+
+        
+        \item \textbf{Code:}
+
+ \begin{minted}{matlab}
+% Define the signal x[n] using an anonymous function
+delta = @(n) (n==0);
+u = @(n) (n>=0);
+
+h = @(n)  (-1).^n.*0.5.^n .*u(n);
+
+y = @(n) h(n) + h(n-1) + h(n-2);
+
+% Evaluate the signal at specific values of n
+n = 0:1:20;
+y_values = y(n);
+
+% Plot the acceleration data
+fig = figure;
+fig.Position = [549          66        1310         798];
+subplot(2,1,1)
+stem(n(2:20), y_values(2:20), 'LineWidth',2,'color', '#ff3453');
+title('y[n] analytically', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('n', 'Interpreter','latex');
+ylabel('y[n]', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+% Display all ticks on the x-axis
+set(gca, 'XTick', n);
+
+%%
+
+% Define input x[n]
+n = 0:1:20;  % Time index
+x = zeros(size(n));
+x(n >= 0 & n <= 2) = 1;
+
+% Initialize output y[n]
+y_recur = zeros(size(n));
+
+% Set initial condition (y[-1] = 0)
+y0 = 0;
+
+% Implement difference equation using for loop
+for i = 1:length(n)
+    if i == 1
+        y_recur(i) = x(i);  % y[0] = x[0]
+    else
+        y_recur(i) = -0.5*y_recur(i-1) + x(i);
+    end
+end
+
+subplot(2,1,2)
+stem(n(2:20), y_recur(2:20), 'LineWidth',2,'color', '#346753');
+title('y[n] numerically from recursive equation', 'Interpreter','latex');
+grid on;
+grid minor;
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+xaxis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+yaxis.TickLabelInterpreter = 'latex';
+
+xlabel('n', 'Interpreter','latex');
+ylabel('y[n]', 'Interpreter','latex');
+set(gca, 'FontSize', 18);
+% Display all ticks on the x-axis
+set(gca, 'XTick', n);
+
+exportgraphics(fig, ...
+'../figures/CPE381_FA24_HW6_Q4.pdf');
+\end{minted}
+
+   
+    \end{enumerate}
+\end{answerbox}
+
+
+
+\begin{center}
+   \S - \S - \S
+\end{center}
+
+\end{document}
