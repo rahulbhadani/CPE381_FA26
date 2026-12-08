@@ -1,0 +1,610 @@
+\documentclass[12pt, xcolor=dvipsnames,svgnames,x11names]{article}
+
+% ============================================================
+% Homework identity
+% ============================================================
+\newcommand{\hw}{Homework 6}
+\newcommand{\hwtopic}{Laplace Transform}
+\newcommand{\duedate}{November 08, 2026, 11:59 PM}
+\newcommand{\totalpoints}{130}
+\newcommand{\hwturnin}{hw06}
+
+\input{common}
+
+\usepackage{design}
+
+\pagestyle{fancy}
+
+\lhead{\footnotesize{\coursenumber, \courseterm}}
+\chead{}
+\rhead{\footnotesize{\emph{\hw}}}
+\lfoot{\footnotesize{\instructorname}}
+\cfoot{\footnotesize{\thepage}}
+\rfoot{\footnotesize{\textit{Last Revised:~\today}}\\ \footnotesize{The University of Alabama in Huntsville}}
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\newtcolorbox{answerbox}{
+  enhanced,
+  breakable,
+  sharp corners=northwest,
+  sharp corners=southeast,
+  colback=white,
+  colframe=red!75!black,
+  halign=left, 
+  boxrule=2pt, 
+  left=1em, 
+  right=1em, 
+  top=0.5em, 
+  bottom=0.5em, 
+  drop shadow=coolGray,
+  title=Answer
+}
+
+
+\newcommand{\showanswers}{no}
+
+\begin{document}
+
+
+\date{Due: \duedate}
+
+\maketitle
+
+\setlength{\unitlength}{1in}
+You are allowed to use a generative model-based AI tool for your assignment. However, you must submit an accompanying reflection report detailing how you used the AI tool, the specific query you made, and how it improved your understanding of the subject. You are also required to submit screenshots of your conversation with any large language model (LLM) or equivalent conversational AI, clearly showing the prompts and your login avatar. Some conversational AIs provide a way to share a conversation link, and such a link is desirable for authenticity. Failure to do so may result in actions taken in compliance with the plagiarism policy.
+
+Additionally, you must include your thoughts on how you would approach the assignment if such a tool were not available. Failure to provide a reflection report for every assignment where an AI tool is used may result in a penalty, and subsequent actions will be taken in line with the plagiarism policy.
+
+\subsection*{Submission instruction:}
+Upload a .pdf on Canvas with the format  \texttt{CPE381-LastFirst-HW-XX}. For example, if your name is Sam Wells, your file name should be \texttt{CPE381-WellsSam-HW-XX.pdf}.  If there is a programming assignment, then you should include your source code along with your PDF files in a zip file \texttt{CPE381-LastFirst-HW-XX.zip}. 
+Your submission must contain your name and UAH Charger ID or your UAH email address.  Please number your pages as well.
+\vskip 1em
+\hrule
+\vskip 1em
+
+
+%{{\LARGE \textbf{Theory}}}
+
+
+
+\section{Autobots, transform and roll out! (20 points)} 
+Find the Laplace transform of the following and specify their region of convergence (ROC):
+\begin{enumerate}
+    \item $x(t) = -e^{-at}u(-t)$. Use the first principle.
+    where $u(t)$ is the unit-step signal.
+    \item $x(t) = e^{at}u(-t)$. Use the first principle.
+    \item $x(t) = e^{-2t}u(t) + e^{-3t}u(t)$. Use the Laplace transform table.
+    \item $x(t) = e^{-3t}u(t) + e^{2t}u(-t)$. Use the Laplace transform table.
+    \item $x(t) = 5e^{-0.3t}u(t-2)$ Use the Laplace transform table.
+\end{enumerate}
+
+
+\begin{answerbox}
+\begin{enumerate}
+    \item 
+    \begin{equation}
+        \begin{split}
+    X(s) & = -\int_{-\infty}^{\infty} e^{-at}u(-t)e^{-st}dt  = -\int_{-\infty}^{0^-}e^{-(s+a)t}dt\\
+    & = \cfrac{1}{s+a}e^{-(s + a)t}\bigg|_{-\infty}^{0^-}   = \cfrac{1}{s+a}, \quad \text{Re}(s) < - a
+        \end{split}
+    \end{equation}
+    \item 
+    \begin{equation}
+        \begin{split}
+    X(s) & = \int_{-\infty}^{\infty} e^{at}u(-t)e^{-st}dt  = \int_{-\infty}^{0^-}e^{-(s-a)t}dt\\
+    & = -\cfrac{1}{s-a}e^{-(s - a)t}\bigg|_{-\infty}^{0^-}   = - \cfrac{1}{s-a}, \quad \text{Re}(s) < a
+        \end{split}
+    \end{equation}
+
+    \item Using the table of Laplace Transform:
+    \begin{equation}
+        \begin{split}
+            e^{-2t}u(t) & \leftrightarrow \cfrac{1}{s+2}, \quad \text{Re}(s) > -2\\
+            e^{-3t}u(t) & \leftrightarrow \cfrac{1}{s+3}, \quad \text{Re}(s) > -3
+     \end{split}
+    \end{equation}
+    We see that poles are at $\sigma = -2$, $\sigma = -3$. Hence, ROC is at the intersection, as the ROC of these poles overlap. Thus ROC is $ \text{Re}(s) > -2 \cap \text{Re}(s) > -3 = \text{Re}(s) > -2$.
+
+    \item Using the table of Laplace Transform:
+    \begin{equation}
+        \begin{split}
+            e^{-3t}u(t) & \leftrightarrow \cfrac{1}{s+3}, \quad \text{Re}(s) > -3\\
+            e^{2t}u(-t) & \leftrightarrow \cfrac{1}{s-2}, \quad \text{Re}(s) < 2
+     \end{split}
+    \end{equation}
+    We see that poles are at $\sigma = 2$, $\sigma = -3$. There is no zero. so ROC of the overall is $ \text{Re}(s) > -3 \cap \text{Re}(s)< 2 = -3 < \text{Re}(s) < 2$.
+
+    \item 
+    Using the table of Laplace Transform:
+
+    $$
+    e^{-at} u(t) \leftrightarrow \cfrac{1}{s+a}
+    $$
+
+    $$
+    f(t - \alpha)u(t-\alpha) \leftrightarrow e^{-\alpha s} F(s)
+    $$
+
+    Hence , $ 5e^{-0.3 t}u(t-2) \leftrightarrow     \cfrac{5e^{-2s}}{s + 0.3}$
+\end{enumerate}
+
+\end{answerbox}
+
+\section{Time is mysterious. (10 points)}
+\begin{enumerate}
+    \item The unilateral Laplace transform of $f(t)$ is $\cfrac{1}{s^2 + s + 1}$. Calculate the Laplace transform of $tf(t)$.
+    \item The transfer function of a system is given by $H(s) = \cfrac{1}{s^2(s - 2)}$. Find out the impulse response of the system if $u(t)$ is used to denote the unit-step signal.
+\end{enumerate}
+
+
+\begin{answerbox}
+{
+
+
+\begin{enumerate}
+    \item 
+\begin{equation}
+    \begin{split}
+        \Lcal[ f(t)] = \cfrac{1}{s^2 + s + 1} = F(s)
+    \end{split}
+\end{equation}
+
+From the property of Laplace transform, 
+\begin{equation}
+    \begin{split}
+        \Lcal[t f(t)] = (-1)^1 \cfrac{d}{ds} F(s) = -  \cfrac{d}{ds} \cfrac{1}{s^2 + s + 1} = -\cfrac{-(2s + 1)}{(s^2 + s + 1 )^2} = \cfrac{2s + 1}{(s^2 + s + 1)^2}
+    \end{split}
+\end{equation}
+
+\item 
+
+\textbf{Method 1:}
+
+Using, partial fraction expansion, 
+\begin{equation}
+    \begin{split}
+        \cfrac{1}{s^2(s - 2)} = \cfrac{A}{s^2} + \cfrac{B}{s} + \cfrac{C}{s-2} = -\cfrac{1}{2s^2} - \cfrac{1}{4s} + \cfrac{1}{4(s-2)}
+    \end{split}
+\end{equation}
+From the Laplace transform table (Table 3.2 of the textbook), we have 
+\begin{equation}
+    \begin{split}
+        h(t) = -\cfrac{1}{2}r(t) - \cfrac{1}{4}u(t) + \cfrac{1}{4}e^{2t}u(t)
+    \end{split}
+\end{equation}
+where $r(t)$ is the ramp function, $u(t)$ is the unit-step signal.
+\newline
+\textbf{Method 2:}
+{\footnotesize
+\begin{equation}
+    \begin{split}
+        h(t) = \mathcal{L} [ H(s) ] = \mathcal{L}  \bigg[ \cfrac{1}{s^2(s - 2)}  \bigg] = \mathcal{L}  \bigg[ \cfrac{1}{s^2} \times \cfrac{1}{(s - 2)} \bigg] = r(t) * e^{2t}u(t) = tu(t) * e^{2t}u(t) = (t* e^{2t}) u(t) 
+    \end{split}
+\end{equation}
+}
+Method 2 uses the duality property of the Laplace transform that the product of two functions in the s-domain is equal to convolution in the time-domain. (See the textbook Table 3.1).
+
+\end{enumerate}
+
+
+}
+\end{answerbox}
+
+\section{Are you the Riddler? (20 points) }
+\begin{enumerate}
+    \item A system is described by the following differential equation, where $u(t)$ is the input to the system and $y(t)$ is the output of the system
+    \begin{equation}
+        y'(t)+ 5y(t) = u(t)
+    \end{equation}
+    When $y(0^-) = 1$ and $u(t)$ is a unit step function, find $y(t)$ using the Laplace transform method.
+
+    \item A continuous-time LTI system is described by
+    \begin{equation}
+        \begin{split}
+            \cfrac{d^2 y (t)}{dt^2} + 4\cfrac{ dy(t)}{dt} +3y(t)  = 2\cfrac{dx(t)}{dt} + 4 x(t)
+        \end{split}
+    \end{equation}
+    Assuming zero initial condition,  find out the response $y(t)$ of the above system for the input $x(t) = e^{-2t} u(t)$.
+\end{enumerate}
+
+
+\begin{answerbox}
+{
+
+\begin{enumerate}
+    \item Taking the Laplace transform on both sides, 
+    \begin{equation}
+        \begin{split}
+            sY(s) - y(0^-) + 5Y(s)  & = \cfrac{1}{s}\\
+            (s + 5) Y(s) - 1 & = \cfrac{1}{s}\\
+            (s + 5) Y(s) & = 1 + \cfrac{1}{s}\\
+            (s + 5) Y(s) & = \cfrac{1+s}{s}\\
+            Y(s) & = \cfrac{1+s}{s(s+5)}\\
+        \end{split}
+    \end{equation}
+Taking partial fractions, 
+\begin{equation}
+        \begin{split}
+            \cfrac{1+s}{s(s+5)} & = \cfrac{A}{s} + \cfrac{B}{s+5} \\
+            \Rightarrow A = \frac{1}{5}, B = \cfrac{4}{5}
+        \end{split}
+    \end{equation}
+Thus, 
+\begin{equation}
+        \begin{split}
+            Y(s) & = \cfrac{1}{5s} +  \cfrac{4}{5(s+5)}\\
+        \end{split}
+    \end{equation}
+Using Table 3.2 from the textbook, 
+\begin{equation}
+        \begin{split}
+            y(t) & = \cfrac{1}{5}u(t) +  \cfrac{4}{5}e^{-5t} u(t)\\
+        \end{split}
+    \end{equation}
+
+\item 
+Taking the Laplace transform both sides
+\begin{equation}
+        \begin{split}
+            s^2 Y(s) + 4 sY(s) + 3 Y(s) & = 2sX(s) + 4 X(s)\\
+            (s^2 + 4 s + 3) Y(s) & = (2s + 4)X(s)\\
+            (s^2 + 4 s + 3) Y(s) & = (2s + 4)\cfrac{1}{(s + 2)}, \quad \text{As }  x(t) = e^{-2t} u(t)\\
+            Y(s) & = \cfrac{2(s + 2)}{(s^2 + 4 s + 3)(s + 2)} = \cfrac{2(s + 2)}{(s +1)(s+3)(s + 2)}\\
+            Y(s) & = \cfrac{2}{(s+1)(s+3)} = \cfrac{1}{s + 1} - \cfrac{1}{s+3}
+        \end{split}
+    \end{equation}
+Using Laplace transform table 3.2, the solution is 
+\begin{equation}
+        \begin{split}
+            y(t) = (e^{-t} - e^{-3t})u(t)
+        \end{split}
+    \end{equation}
+    
+\end{enumerate}
+}
+\end{answerbox}
+
+\section{Ready steady, go! (10 points)}
+\begin{enumerate}
+    \item For the system shown below, $x(t) = \sin (t) u(t)$,
+    \begin{figure}[htpb]
+    \centering
+    \label{fig:hw03_Q4_1}
+    \includegraphics[width=0.39\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/hw03_Q4_1.png}
+    \caption{Question 4.1}
+    \end{figure}
+    find out the response $y(t)$ in the steady-state.
+\end{enumerate}
+
+Note that here, the impulse response $h(t)$ is shown in $s-$domain in the diagram. The impulse response in $s-$domain is called transfer function.
+
+\begin{answerbox}
+{
+
+
+The transfer function $H(s)$ based on the system representation given in Figure~\ref{fig:hw03_Q4_1} is given by
+\begin{equation}
+    H(s) = \cfrac{1}{s+1}
+\end{equation}
+We define the transfer function as the ration of Laplace transform of output and the Laplace transform of input, assuming the zero initial condition:
+\begin{equation}
+    H(s) = \cfrac{Y(s)}{X(s)}
+\end{equation}
+
+Given $x(t) = \sin(t) u(t)$, its Laplace transform $X(s) = \cfrac{1}{s^2 + 1}$, $Re(s) > 0$. Thus,
+\begin{equation}
+        \begin{split}
+            Y(s) = H(s) X(s) = \cfrac{1}{s+1}\times \cfrac{1}{s^2 + 1}
+        \end{split}
+    \end{equation}
+
+    We can write $(s^2 + 1) = (s + j)(s - j)$ where $j$ is the imaginary number $\sqrt{-1}$.
+    Thus,
+    \begin{equation}
+        \begin{split}
+            Y(s) & = \cfrac{1}{s+1}\times \cfrac{1}{s^2 + 1} \\
+            & = \cfrac{1}{(s + 1)(s ^2 + 1)}\\
+            & = \cfrac{A}{s+1} + \cfrac{Bs + C}{s^2 + 1}\\
+            & =  \cfrac{As^2 + A + Bs^2 + sC + Bs + C}{(s + 1)(s ^2 + 1)}\\
+        \end{split}
+    \end{equation}
+
+    Equation coefficients on both sides
+
+      \begin{equation}
+        \begin{split}
+           A + B & = 0 \Rightarrow B = -A\\
+           A + C & = 1\\
+           B + C & = 0 \Rightarrow C = - B\\
+          & \Rightarrow A - B = 1 \Rightarrow 2A = 1 \Rightarrow A = \frac{1}{2}, B = -\frac{1}{2}, C =\frac{1}{2} 
+        \end{split}
+    \end{equation}
+    Thus,
+    $Y(s) = \cfrac{1}{2(s+1)} + \cfrac{1 - s}{2(s^2 + 1)} =  \cfrac{1}{2(s+1)} + \cfrac{1 }{2(s^2 + 1)} - \cfrac{s }{2(s^2 + 1)} $.
+
+    Taking the Laplace transform, $y(t) = \cfrac{1}{2}e^{-t}u(t)+ \cfrac{1}{2}\sin(t)u(t) - \cfrac{1}{2}\cos(t)u(t)$.
+
+}
+\end{answerbox}
+
+\section{Journey to the \textit{s}-verse (30 points)} % (fold)
+
+
+Consider a ramp signal $r(t)$ as shown in Figure~\ref{fig:CPE381_Midterm1_FA23_Q3} by the dashed line. The x-axis denotes the time-axis and the y-axis denotes the signal value.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/CPE381_Midterm1_FA23_Q3.pdf}
+\caption{Ramp Signal $r(t)$}
+\label{fig:CPE381_Midterm1_FA23_Q3}
+\end{figure}
+\begin{enumerate}
+    \item Write the equation of the ramp signal in terms of time $t$, and the unit-step signal $u(t)$. \textbf{(3 points)}
+    \item Derive the Laplace transform $R(s)$ of the ramp signal from the definition of the Laplace transform integral, (i.e. do not use Laplace Transform Table). \textbf{(9 points)}  \textit{Hint: Use integration by parts $\int f(t) g(t)' dt  = f(t)g(t) - \int f'(t)g(t) dt $.}
+    \item What is the region of convergence (ROC) for the Laplace transform $R(s)$ to exist? \textbf{(3 points)}
+    \item Consider a frequency shift $e^{-2s}$ in s-domain applied to the ramp signal $r(t)$. Using the properties of the Laplace transform, write down the resulting signal in terms of time $t$ and the unit-step signal $u(t)$. You may use the provided tables to facilitate your answer. \textbf{(6 points)}
+    \item The ramp signal is \underline{time-differentiated} and used as an input to a system represented by the transfer function $H(s) = \cfrac{1}{s+2}$. What's the output signal $y(t)$ in the time domain? \textbf{(6 points)}
+    \item Find $\lim_{t\to\infty} y(t)$. \textbf{(3 points)}
+\end{enumerate}
+
+\begin{answerbox}
+{
+
+\begin{enumerate}
+    \item From the graph in Figure~\ref{fig:CPE381_Midterm1_FA23_Q3}, we see that $x = y $ for every point on the red line on the positive time-axis. Further, the line is zero on the negative time axis. Hence, we can write the ramp signal $r(t)$ as $t u(t)$ or 
+    \begin{equation}
+        r(t) = 
+        \begin{cases}
+            t, \quad t > 0\\
+            0, \quad t \leq 0
+        \end{cases}
+    \end{equation}
+
+    
+    \item The Laplace transform $R(s)$ of the ramp signal $r(t)$ can be derived as follows:
+
+    \begin{equation}
+        \begin{split}
+            R(s) & = \int_{-\infty}^\infty tu(t) e^{-st}dt = \int_{0}^\infty t e^{-st}dt\\
+            & \text{Use integration by parts: } \int f(t) g(t)' dt  = f(t)g(t) - \int f'(t)g(t) dt \\
+            & f(t) = t, g'(t) = e^{-st}\\
+            & f'(t) = 1, g(t) = -\cfrac{e^{-st}}{s}\\
+            \Rightarrow R(s) & = \cfrac{-t e^{-st}}{s}\bigg|_{t = 0}^{\infty} -  \int_{0}^\infty - \cfrac{e^{-st}}{s} dt\\
+            & \text{Let } u = -st\Rightarrow \cfrac{du}{dt} = -s \Rightarrow \int_{0}^\infty - \cfrac{e^{-st}}{s} dt = \cfrac{1}{s^2}\int e^u du = \cfrac{e^u}{s^2} = \cfrac{e^{-st}}{s^2}\\
+            \Rightarrow R(s) & = \cfrac{-t e^{-st}}{s}\bigg|_{t = 0}^{\infty} -\cfrac{e^{-st}}{s^2}\bigg|_{t = 0}^{\infty} = [ (0  - 0) - (0 - \tfrac{1}{s^2})] = \cfrac{1}{s^2}\\
+            \end{split}
+    \end{equation}
+
+    \item The above integral is only finite when $\Rcal e(s) > 0$. Hence ROC is $\Rcal e(s) > 0$.
+
+    \item Frequency-shift in s-domain causes time-shift in the time-domain. Hence, based Laplace transform property, $f(t-\alpha)u(t-\alpha) \longleftrightarrow e^{-\alpha s}F(s)$, the resulting signal is $(t-2)u(t-2)$.
+
+    \item When the ramp signal is time-differentiated, we get the unit-step signal $u(t)$ whose Laplace transfer is $\cfrac{1}{s}$. The output $Y(s) = H(s)X(s) = \cfrac{1}{(s+2)s}$. Using partial fraction expansion, $Y(s) = -\cfrac{1}{2(s+2)} + \cfrac{1}{2s}$. From the Laplace transfer table,  the time-domain signal for the output is $y(t) = \bigg[ -\cfrac{1}{2} e^{-2t} + \cfrac{1}{2}\bigg] u(t)$.
+    \item Using final value theorem $\lim_{t\to\infty} y(t) = \lim_{s\to 0}sY(s) =\lim_{s\to 0}\cfrac{s}{(s+2)s} = \cfrac{1}{2} $.
+\end{enumerate}
+}
+\end{answerbox}
+
+
+\section{Systems (10 points)} % (fold)
+Consider a causal LTI continuous system described by the differential equation
+
+\begin{equation}
+\label{eq:Q4}
+    y''(t) + 3y'(t) + 2y(t) = 2x'(t) - x(t)
+\end{equation}
+
+\begin{enumerate}
+    \item Using Laplace transform technique, determine the zero-input response $y_{zi}(t)$ if $y'(0^-) = 2$ and $y(0^-) = -3$. \textbf{(3 points)}
+
+    \item Using Laplace transform technique, determine the zero-state response $y_{zs}$  if the input is $x(t) = u(t)$. \textbf{(2 points)}
+
+    \item Find the complete response of the system for $y'(0^-) = 2$ and $y(0^-) = -3$ if the input is $x(t) = u(t)$. \textbf{(3 points)}
+
+  
+
+    \item Is the system stable with the  $x(t) = u(t)$ ? Provide your argument. \textbf{(2 points)}
+\end{enumerate}
+
+
+
+\begin{answerbox}
+{
+
+From the property of Laplace transform, we have
+
+$$
+y''(t) = s^2 Y(s) - sy(0^-) - y'(0^-) 
+$$
+
+and
+
+$$
+y'(t) = sY(s) - y(0^-)
+$$
+
+For this problem, $y(0^-)$ and $y(0)$ are the same. Similarly for $y'(0^-)$ and $y'(0)$.
+  
+  \begin{enumerate}
+     \item For zero-input, we can write the Laplace transform of Equation~\eqref{eq:Q4} as follows:    
+     \begin{align*}
+             & s^2 Y_{zi}(s) - sy(0^-) - y'(0^-) + 3s  Y_{zi}(s) -3 y(0^-) + 2  Y_{zi}(s) = 0\\
+             & \Rightarrow Given, y'(0^-) = 2, y(0^-) = -3\\
+             & s^2 Y_{zi}(s) - (s\times -3) -2 + 3(sY_{zi}(s) - (s\times -3)) + 2  Y_{zi}(s) = 0\\
+             & Y_{zi}(s) ( s^2 + 3s + 2)  +3s + 7 = 0\\
+             & Y_{zi}(s)  = \cfrac{-(3s + 7)}{s^2 + 3s + 2} = \cfrac{-4}{s+1} + \cfrac{1}{s+2} \quad \text{ (Using partial fraction expansion)}
+             \\
+             & y_{zi}(t) = -4 e^{-t}u(t) + e^{-2t}u(t)
+         \end{align*}
+     \item  $y'(0^-) = 0, y(0^-) = 0$ for the case of zero-state response.\newline For the input $x(t) = u(t) \leftrightarrow X(s) = \cfrac{1}{s}$, taking the Laplace transform of the differential equation, we can write:
+     \begin{equation}
+         \begin{split}
+             & sY_{zs}(s) + 3sY_{zs}(s) + 2 Y(s) = 2sX(s) - X(s)\\
+             & \Rightarrow Y_{zs}(s) ( s^2 + 3s + 2) = (2s-1)\cfrac{1}{s}\\
+             & Y_{zs}(s) = \cfrac{(2s-1)}{s(s+1)(s+2)} = \cfrac{-1/2}{s} + \cfrac{3}{s+1} + \cfrac{-5/2}{s+2}\quad \text{ \small{(Use partial fraction expansion)}}\\
+             & y_{zs}(t) = \bigg[ -\cfrac{1}{2} + 3 e^{-t} - \cfrac{5}{2}e^{-2t}\bigg]u(t)
+         \end{split}
+     \end{equation}
+
+     \item The complete response of the system of the system is $y(t) = y_{zs}(t) + y_{zi}(t)$.
+     \item System is stable as the poles are $s = -1, -2$ which is in the left half plane on the $\sigma-$axis which correspond to decaying exponentials.
+\end{enumerate}
+ }
+
+\end{answerbox}
+
+\section{Laplace Transform in MATLAB (10 points)}
+
+Use Matlab symbolic computation to find the Laplace transform of a real
+exponential
+
+$$
+x(t) = 5e^{-2t}\cos(8t)u(t)
+$$
+
+Plot the signal and the poles and zeros of their Laplace transform.
+
+Repeat the analysis and plot the results for
+
+$$
+x(t) = 5e^{-4t}\cos(8t)u(t)
+$$
+
+Discuss the changes in the $s$ plane and describe their effect on function in the time domain.
+
+\textbf{Answer:}
+
+\begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize
+]
+{matlab}
+
+%% (C) Rahul Bhadani
+t = -0.5:0.01:5;
+
+%% Signal plotting without symbolic function
+
+x1 = 5.*exp(-2.*t).*cos(8.*t).*heaviside(t);
+fig = figure(1);
+fig.Position =[995         779        1219         447];
+plot(t, x1, "Color", "red", "LineStyle","-", "LineWidth", 3);
+grid on;
+grid minor;
+xlabel('$t$', 'Interpreter', 'latex');
+ylabel('$x_1(t)$', 'Interpreter', 'latex');
+title('HW03 Q7, Part 1: x_1(t) = 5e^{-2t}cos(8t)u(t)', 'Interpreter', 'latex');
+% Set the font size of the axes
+ylim([-7, 7])
+set(gca, 'FontSize', 24);
+
+%% We can also make a plot using symbolic function
+syms t s
+x1 = 5*exp(-2*t)*cos(8*t)*heaviside(t);
+x2 = 5*exp(-4*t)*cos(8*t)*heaviside(t);
+
+% Compute the Laplace transform
+X1 = laplace(x1, t, s);
+
+% Extract numerator and denominator polynomial
+[num, den] = numden(X1);
+num_coeffs = fliplr(coeffs(num, s)); % coeffs returns lowest order coefficient
+denom_coeff = fliplr(coeffs(den, s));
+z1=roots(num_coeffs); p1=roots(denom_coeff);
+
+% Compute the Laplace transform
+X2 = laplace(x2, t, s);
+[num, den] = numden(X2);
+num_coeffs = fliplr(coeffs(num, s)); % coeffs returns lowest order coefficient
+denom_coeff = fliplr(coeffs(den, s));
+z2=roots(num_coeffs); p2=roots(denom_coeff);
+
+% Plot the signals
+fig = figure(1);
+fig.Position =[995         347        1219         879];
+
+subplot(2,1,1);
+ezplot(x1, [-0.5, 5]);
+grid on;
+grid minor;
+xlabel('$t$', 'Interpreter', 'latex');
+ylabel('$x_1(t)$', 'Interpreter', 'latex');
+title('HW03 Q7: $x_1(t) = 5e^{-2t}cos(8t)u(t)$', 'Interpreter', 'latex');
+ylim([-7, 7]);
+set(gca, 'FontSize', 24);
+
+subplot(2,1,2);
+ezplot(x2, [-0.5, 5]);
+grid on;
+grid minor;
+xlabel('$t$', 'Interpreter', 'latex');
+ylabel('$x_2(t)$', 'Interpreter', 'latex');
+title('HW03 Q7: $x_2(t) = 5e^{-4t}cos(8t)u(t)$', 'Interpreter', 'latex');
+ylim([-7, 7]);
+set(gca, 'FontSize', 24);
+exportgraphics(fig, '../figures/HW03_Q7_Signal.pdf');
+
+
+%%
+
+% Plot the poles and zeros of the Laplace transform
+f = figure(2);
+plot(real(z1), imag(z1), 'b.', 'MarkerSize',90);
+hold on;
+plot(real(p1), imag(p1), 'bx', 'MarkerSize',15);
+plot(real(z2), imag(z2), 'r.', 'MarkerSize',90);
+plot(real(p2), imag(p2), 'rx', 'MarkerSize',15);
+grid on;
+grid minor;
+set(gca, 'FontSize', 16);
+set(gca, 'XColor', [0, 0, 0], 'YColor', [0, 0, 0], 'TickDir', 'out');
+xaxis = get(gca, 'XAxis');
+x-axis.TickLabelInterpreter = 'latex';
+yaxis = get(gca, 'YAxis');
+ylim([-10, 10]);
+xlim([-6, 2]);
+yaxis.TickLabelInterpreter = 'latex';
+title('Poles and Zeros: blue for $x_1$, red for $x_2$', 'Interpreter', 'latex');
+exportgraphics(f, '../figures/HW03_Q7_PZ.pdf');
+\end{minted}
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/HW03_Q7_Signal.pdf}
+\caption{Ramp Signal $r(t)$}
+\label{fig:HW03_Q7_PZ}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.4\linewidth, trim={0cm 0.0cm 0cm 0.0cm},clip]{figures/HW03_Q7_PZ.pdf}
+\caption{Ramp Signal $r(t)$}
+\label{fig:HW03_Q7_PZ}
+\end{figure}
+
+Comparing the two plots, we can see that the poles of $X_2(s)$ are shifted to the left by 2 units compared to the poles of $X_1(s)$. This corresponds to a faster exponential decay in the time domain, as seen in the plot of $x_2(t)$.
+The zeros of $X_2(s)$ are also shifted to the left by 2 units compared to the zeros of $X_1(s)$. This corresponds to a change in the phase response of the system but does not affect the system's stability. You should be able to realize that these observations are in line with the duality properties of Laplace transform.
+
+
+\begin{center}
+   \S - \S - \S
+\end{center}
+
+\end{document}
